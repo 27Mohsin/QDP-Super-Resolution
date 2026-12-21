@@ -1,0 +1,9 @@
+dataset,metric,kendall_tau,kendall_p,fp32_order,int8_order,fp32_best,int8_best,fp32_worst,int8_worst,fp32_best_is_int8_worst,baseline_fp32_rank,baseline_int8_rank,b1_fp32_rank,b1_int8_rank
+DIV2K100,PSNR,-0.3333333333333334,0.75,Baseline|GlobalSkip|B1|B2,B1|GlobalSkip|B2|Baseline,Baseline,B1,B2,Baseline,True,1,4,3,1
+DIV2K100,SSIM,-0.6666666666666669,0.3333333333333333,Baseline|GlobalSkip|B1|B2,B1|B2|GlobalSkip|Baseline,Baseline,B1,B2,Baseline,True,1,4,3,1
+Set5,PSNR,-1.0,0.08333333333333333,Baseline|GlobalSkip|B2|B1,B1|B2|GlobalSkip|Baseline,Baseline,B1,B1,Baseline,True,1,4,4,1
+Set5,SSIM,-0.3333333333333334,0.75,Baseline|B1|GlobalSkip|B2,B1|B2|GlobalSkip|Baseline,Baseline,B1,B2,Baseline,True,1,4,2,1
+Set5,LPIPS,-0.3333333333333334,0.75,Baseline|B2|B1|GlobalSkip,B1|B2|GlobalSkip|Baseline,Baseline,B1,GlobalSkip,Baseline,True,1,4,3,1
+Urban100,PSNR,0.3333333333333334,0.75,B1|GlobalSkip|Baseline|B2,B1|B2|GlobalSkip|Baseline,B1,B1,B2,Baseline,False,3,4,1,1
+Urban100,SSIM,0.3333333333333334,0.75,B1|GlobalSkip|Baseline|B2,B1|B2|GlobalSkip|Baseline,B1,B1,B2,Baseline,False,3,4,1,1
+Urban100,LPIPS,0.0,1.0,GlobalSkip|Baseline|B2|B1,GlobalSkip|B1|B2|Baseline,GlobalSkip,GlobalSkip,B1,Baseline,False,2,4,4,2

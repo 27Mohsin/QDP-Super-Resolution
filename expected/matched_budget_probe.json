@@ -1,0 +1,196 @@
+{
+  "description": "The matched-budget probe curve and pair-clustered inference for the held-out test. Both are computed from the shipped evidence; neither re-uses a number from another result file except the held-out decisions themselves.",
+  "protocol": {
+    "pair": "GlobalSkip vs Baseline, both 143,744 parameters and eight residual blocks",
+    "dataset": "DIV2K validation 0801-0900, 1280x720 LR, 3-pixel border shave",
+    "draws_per_point": 20000,
+    "rng_seed": 20261207,
+    "subset_sizes": [
+      1,
+      2,
+      3,
+      5,
+      10,
+      20,
+      50,
+      100
+    ]
+  },
+  "matched_budget_sizing": [
+    {
+      "metric": "SSIM",
+      "criterion": "damage gap alone (not the probe of the letter)",
+      "int8_winner_full_set": "GlobalSkip",
+      "mean_damage_difference": -0.0005725000000000014,
+      "sd_damage_difference": 0.000681878117904348,
+      "separation_d": 0.8395928611985612,
+      "k_required_at_95pct_from_rule_damage_only": 3.83810665629934,
+      "k_required_rounded_up_damage_only": 4,
+      "k_required_at_95pct_from_rule": 3.83810665629934,
+      "k_required_rounded_up": 4,
+      "images_favouring_winner_on_damage": 94,
+      "images_favouring_winner_on_fp32": 66,
+      "n_images": 100
+    },
+    {
+      "metric": "PSNR",
+      "criterion": "damage gap alone (not the probe of the letter)",
+      "int8_winner_full_set": "GlobalSkip",
+      "mean_damage_difference": -0.00713731999999986,
+      "sd_damage_difference": 0.01357669162396019,
+      "separation_d": 0.5257039194588389,
+      "k_required_at_95pct_from_rule_damage_only": 9.789760870424052,
+      "k_required_rounded_up_damage_only": 10,
+      "k_required_at_95pct_from_rule": 9.789760870424052,
+      "k_required_rounded_up": 10,
+      "images_favouring_winner_on_damage": 79,
+      "images_favouring_winner_on_fp32": 87,
+      "n_images": 100
+    }
+  ],
+  "headline": {
+    "ssim_damage_k1": 0.9367,
+    "ssim_damage_k5": 0.98265,
+    "ssim_fp32_k1": 0.6591,
+    "ssim_fp32_k100": 1.0,
+    "psnr_damage_k1": 0.7892,
+    "psnr_damage_k5": 0.95155,
+    "psnr_fp32_k100": 1.0
+  },
+  "held_out_clustered": {
+    "n_clusters_pairs": 6,
+    "n_rule_speaks": 183,
+    "n_violations": 6,
+    "violation_rate": 0.03278688524590164,
+    "ci95_binomial_independent": [
+      0.012125464846420925,
+      0.06999417179151157
+    ],
+    "ci95_cluster_bootstrap_over_pairs": [
+      0.010256410256410256,
+      0.05847953216374269
+    ],
+    "cluster_ci_is_wider": false,
+    "reading": "The 294 decisions are not independent: they come from 6 architecture pairs re-measured across contexts and axes, so the binomial interval that treats them as independent is not the right one. Resampling the 6 pairs gives the cluster interval reported here. With only 6 clusters the bootstrap is itself coarse and does not have to come out wider than the binomial one; here it does not. The letter therefore quotes BOTH intervals and claims precision for neither."
+  },
+  "per_pair": [
+    {
+      "pair": "B1-B2",
+      "n_spoke": 23,
+      "n_viol": 0,
+      "rate": 0.0
+    },
+    {
+      "pair": "B1-Baseline",
+      "n_spoke": 37,
+      "n_viol": 1,
+      "rate": 0.02702702702702703
+    },
+    {
+      "pair": "B1-GlobalSkip",
+      "n_spoke": 30,
+      "n_viol": 2,
+      "rate": 0.06666666666666667
+    },
+    {
+      "pair": "B2-Baseline",
+      "n_spoke": 49,
+      "n_viol": 0,
+      "rate": 0.0
+    },
+    {
+      "pair": "B2-GlobalSkip",
+      "n_spoke": 30,
+      "n_viol": 2,
+      "rate": 0.06666666666666667
+    },
+    {
+      "pair": "GlobalSkip-Baseline",
+      "n_spoke": 14,
+      "n_viol": 1,
+      "rate": 0.07142857142857142
+    }
+  ],
+  "per_axis": [
+    {
+      "axis": "cycles",
+      "n_decisions": 30,
+      "n_rule_speaks": 25,
+      "n_violations": 0,
+      "violation_rate": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.1371851715307125,
+      "n_reversals": 5
+    },
+    {
+      "axis": "damage",
+      "n_decisions": 48,
+      "n_rule_speaks": 48,
+      "n_violations": 0,
+      "violation_rate": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.07397278534728022,
+      "n_reversals": 0
+    },
+    {
+      "axis": "fp32_quality",
+      "n_decisions": 48,
+      "n_rule_speaks": 9,
+      "n_violations": 1,
+      "violation_rate": 0.1111111111111111,
+      "ci95_low": 0.002809136746599214,
+      "ci95_high": 0.48249651491733697,
+      "n_reversals": 13
+    },
+    {
+      "axis": "int8_quality",
+      "n_decisions": 48,
+      "n_rule_speaks": 22,
+      "n_violations": 1,
+      "violation_rate": 0.045454545454545456,
+      "ci95_low": 0.0011501475265735751,
+      "ci95_high": 0.22844439766763341,
+      "n_reversals": 3
+    },
+    {
+      "axis": "jitter_cv",
+      "n_decisions": 30,
+      "n_rule_speaks": 9,
+      "n_violations": 4,
+      "violation_rate": 0.4444444444444444,
+      "ci95_low": 0.1369956622651665,
+      "ci95_high": 0.787991493221132,
+      "n_reversals": 6
+    },
+    {
+      "axis": "latency",
+      "n_decisions": 30,
+      "n_rule_speaks": 21,
+      "n_violations": 0,
+      "violation_rate": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.16109761521907956,
+      "n_reversals": 3
+    },
+    {
+      "axis": "reported_latency",
+      "n_decisions": 30,
+      "n_rule_speaks": 25,
+      "n_violations": 0,
+      "violation_rate": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.1371851715307125,
+      "n_reversals": 3
+    },
+    {
+      "axis": "warm_load",
+      "n_decisions": 30,
+      "n_rule_speaks": 24,
+      "n_violations": 0,
+      "violation_rate": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.14247359772252563,
+      "n_reversals": 2
+    }
+  ]
+}

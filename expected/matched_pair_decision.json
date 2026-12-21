@@ -1,0 +1,163 @@
+{
+  "description": "The architecture decision at constant parameter count. Reports first that a fewest-parameter heuristic already resolves the across-scale comparisons on this architecture set, and then scores every criterion on the one pair matched at identical parameter count, where no count supplies an ordering.",
+  "parameters": {
+    "B1": 20992,
+    "B2": 38528,
+    "GlobalSkip": 143744,
+    "Baseline": 143744
+  },
+  "residual_blocks": {
+    "B1": 1,
+    "B2": 2,
+    "GlobalSkip": 8,
+    "Baseline": 8
+  },
+  "matched_pair": {
+    "model_a": "GlobalSkip",
+    "model_b": "Baseline",
+    "parameters": 143744,
+    "parameters_identical": true,
+    "residual_blocks_identical": true
+  },
+  "across_scale_context": {
+    "n_blocks": 8,
+    "parameter_span": [
+      20992,
+      143744
+    ],
+    "parameter_ratio": 6.847560975609756,
+    "smallest_model": "B1",
+    "n_blocks_smallest_is_int8_best": 7,
+    "rate_smallest_is_int8_best": 0.875,
+    "largest_model": "GlobalSkip",
+    "n_blocks_largest_is_int8_best": 1,
+    "n_blocks_fp32_pick_is_int8_best": 3,
+    "note": "On this architecture set a fewest-parameter heuristic is right in 7 of 8 blocks, so the across-scale part of the decision needs no probe. This is a property of the set, not a general result, and it is why the matched pair below is the comparison the letter rests on."
+  },
+  "matched_pair_decision": {
+    "n_blocks": 8,
+    "int8_winner_modal": "GlobalSkip",
+    "int8_winner_unanimous": true,
+    "n_fp32_agrees": 3,
+    "rate_fp32_agrees": 0.375,
+    "n_damage_agrees": 8,
+    "rate_damage_agrees": 1.0,
+    "parameter_count_credit": 0.5,
+    "block_count_credit": 0.5,
+    "parameter_count_note": "tied at 143744 parameters, so the proxy supplies no ordering and is credited the value of a coin flip",
+    "sign_test_p_damage_one_sided": 0.00390625,
+    "sign_test_p_fp32_one_sided": 0.85546875,
+    "damage_minus_fp32_blocks": 5
+  },
+  "matched_pair_margins": {
+    "latency": {
+      "margin": 0.28392238071905956,
+      "architecture_gap": 0.13017761092702884,
+      "max_interaction_difference": 0.45849718010021634,
+      "guaranteed_invariant": false,
+      "n_inversions": 3
+    },
+    "cycles": {
+      "margin": 0.06739566824454178,
+      "architecture_gap": 0.01382988457860479,
+      "max_interaction_difference": 0.20520435420899386,
+      "guaranteed_invariant": false,
+      "n_inversions": 3
+    },
+    "fp32_quality": {
+      "margin": 0.31387847486963405,
+      "architecture_gap": 0.514856549780444,
+      "max_interaction_difference": 1.64030537613095,
+      "guaranteed_invariant": false,
+      "n_inversions": 3
+    },
+    "int8_quality": {
+      "margin": 0.9313417688159331,
+      "architecture_gap": 1.1252076224018197,
+      "max_interaction_difference": 1.2081575851927688,
+      "guaranteed_invariant": false,
+      "n_inversions": 0
+    },
+    "damage": {
+      "margin": 2.669796370369382,
+      "architecture_gap": 0.7974412472184988,
+      "max_interaction_difference": 0.2986899136087177,
+      "guaranteed_invariant": true,
+      "n_inversions": 0
+    }
+  },
+  "per_block": [
+    {
+      "dataset": "DIV2K100",
+      "metric": "PSNR",
+      "int8_winner": "GlobalSkip",
+      "fp32_prefers": "Baseline",
+      "fp32_agrees_with_int8": false,
+      "damage_prefers": "GlobalSkip",
+      "damage_agrees_with_int8": true
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "SSIM",
+      "int8_winner": "GlobalSkip",
+      "fp32_prefers": "Baseline",
+      "fp32_agrees_with_int8": false,
+      "damage_prefers": "GlobalSkip",
+      "damage_agrees_with_int8": true
+    },
+    {
+      "dataset": "Set5",
+      "metric": "PSNR",
+      "int8_winner": "GlobalSkip",
+      "fp32_prefers": "Baseline",
+      "fp32_agrees_with_int8": false,
+      "damage_prefers": "GlobalSkip",
+      "damage_agrees_with_int8": true
+    },
+    {
+      "dataset": "Set5",
+      "metric": "SSIM",
+      "int8_winner": "GlobalSkip",
+      "fp32_prefers": "Baseline",
+      "fp32_agrees_with_int8": false,
+      "damage_prefers": "GlobalSkip",
+      "damage_agrees_with_int8": true
+    },
+    {
+      "dataset": "Set5",
+      "metric": "LPIPS",
+      "int8_winner": "GlobalSkip",
+      "fp32_prefers": "Baseline",
+      "fp32_agrees_with_int8": false,
+      "damage_prefers": "GlobalSkip",
+      "damage_agrees_with_int8": true
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "PSNR",
+      "int8_winner": "GlobalSkip",
+      "fp32_prefers": "GlobalSkip",
+      "fp32_agrees_with_int8": true,
+      "damage_prefers": "GlobalSkip",
+      "damage_agrees_with_int8": true
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "SSIM",
+      "int8_winner": "GlobalSkip",
+      "fp32_prefers": "GlobalSkip",
+      "fp32_agrees_with_int8": true,
+      "damage_prefers": "GlobalSkip",
+      "damage_agrees_with_int8": true
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "LPIPS",
+      "int8_winner": "GlobalSkip",
+      "fp32_prefers": "GlobalSkip",
+      "fp32_agrees_with_int8": true,
+      "damage_prefers": "GlobalSkip",
+      "damage_agrees_with_int8": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+dataset,metric,int8_winner,fp32_prefers,fp32_agrees_with_int8,damage_prefers,damage_agrees_with_int8
+DIV2K100,PSNR,GlobalSkip,Baseline,False,GlobalSkip,True
+DIV2K100,SSIM,GlobalSkip,Baseline,False,GlobalSkip,True
+Set5,PSNR,GlobalSkip,Baseline,False,GlobalSkip,True
+Set5,SSIM,GlobalSkip,Baseline,False,GlobalSkip,True
+Set5,LPIPS,GlobalSkip,Baseline,False,GlobalSkip,True
+Urban100,PSNR,GlobalSkip,GlobalSkip,True,GlobalSkip,True
+Urban100,SSIM,GlobalSkip,GlobalSkip,True,GlobalSkip,True
+Urban100,LPIPS,GlobalSkip,GlobalSkip,True,GlobalSkip,True

@@ -1,0 +1,1482 @@
+{
+  "description": "What survives INT8 conversion: aggregate significance of the rank permutation, transferability of quantization damage against FP32 quality, a cheap damage probe that recovers the deployed ordering, the relative scale of the FP32 and damage gaps, and the variance post-training quantization adds.",
+  "n_models": 4,
+  "models": [
+    "B1",
+    "B2",
+    "Baseline",
+    "GlobalSkip"
+  ],
+  "n_seeds": 3,
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "aggregate_rank_test": {
+    "n_blocks": 8,
+    "blocks": [
+      "DIV2K100/PSNR",
+      "DIV2K100/SSIM",
+      "Set5/LPIPS",
+      "Set5/PSNR",
+      "Set5/SSIM",
+      "Urban100/LPIPS",
+      "Urban100/PSNR",
+      "Urban100/SSIM"
+    ],
+    "tau": [
+      -0.3333333333333334,
+      -0.6666666666666669,
+      -0.3333333333333334,
+      -1.0,
+      -0.3333333333333334,
+      0.0,
+      0.3333333333333334,
+      0.3333333333333334
+    ],
+    "mean_tau": -0.25000000000000006,
+    "null_mean_tau": 0.0,
+    "null_sd_mean_tau": 0.17347216662217774,
+    "permutation_p_one_sided": 0.093595,
+    "n_blocks_tau_le_zero": 6,
+    "null_prob_tau_le_zero": 0.625,
+    "sign_test_p_one_sided": 0.36973506212234497,
+    "n_monte_carlo": 200000
+  },
+  "transferability": {
+    "fp32": {
+      "n_block_pairs": 28,
+      "mean_tau": 0.22619047619047622,
+      "min_tau": -0.3333333333333334,
+      "max_tau": 1.0,
+      "all_identical": false,
+      "n_pairs_tau_1": 2
+    },
+    "int8": {
+      "n_block_pairs": 28,
+      "mean_tau": 0.7738095238095237,
+      "min_tau": 0.3333333333333334,
+      "max_tau": 1.0,
+      "all_identical": false,
+      "n_pairs_tau_1": 15
+    },
+    "damage": {
+      "n_block_pairs": 28,
+      "mean_tau": 1.0,
+      "min_tau": 1.0,
+      "max_tau": 1.0,
+      "all_identical": true,
+      "n_pairs_tau_1": 28
+    },
+    "orders": {
+      "DIV2K100/PSNR": {
+        "fp32": [
+          "Baseline",
+          "GlobalSkip",
+          "B1",
+          "B2"
+        ],
+        "int8": [
+          "B1",
+          "GlobalSkip",
+          "B2",
+          "Baseline"
+        ],
+        "damage": [
+          "B1",
+          "B2",
+          "GlobalSkip",
+          "Baseline"
+        ]
+      },
+      "DIV2K100/SSIM": {
+        "fp32": [
+          "Baseline",
+          "GlobalSkip",
+          "B1",
+          "B2"
+        ],
+        "int8": [
+          "B1",
+          "B2",
+          "GlobalSkip",
+          "Baseline"
+        ],
+        "damage": [
+          "B1",
+          "B2",
+          "GlobalSkip",
+          "Baseline"
+        ]
+      },
+      "Set5/LPIPS": {
+        "fp32": [
+          "Baseline",
+          "B2",
+          "B1",
+          "GlobalSkip"
+        ],
+        "int8": [
+          "B1",
+          "B2",
+          "GlobalSkip",
+          "Baseline"
+        ],
+        "damage": [
+          "B1",
+          "B2",
+          "GlobalSkip",
+          "Baseline"
+        ]
+      },
+      "Set5/PSNR": {
+        "fp32": [
+          "Baseline",
+          "GlobalSkip",
+          "B2",
+          "B1"
+        ],
+        "int8": [
+          "B1",
+          "B2",
+          "GlobalSkip",
+          "Baseline"
+        ],
+        "damage": [
+          "B1",
+          "B2",
+          "GlobalSkip",
+          "Baseline"
+        ]
+      },
+      "Set5/SSIM": {
+        "fp32": [
+          "Baseline",
+          "B1",
+          "GlobalSkip",
+          "B2"
+        ],
+        "int8": [
+          "B1",
+          "B2",
+          "GlobalSkip",
+          "Baseline"
+        ],
+        "damage": [
+          "B1",
+          "B2",
+          "GlobalSkip",
+          "Baseline"
+        ]
+      },
+      "Urban100/LPIPS": {
+        "fp32": [
+          "GlobalSkip",
+          "Baseline",
+          "B2",
+          "B1"
+        ],
+        "int8": [
+          "GlobalSkip",
+          "B1",
+          "B2",
+          "Baseline"
+        ],
+        "damage": [
+          "B1",
+          "B2",
+          "GlobalSkip",
+          "Baseline"
+        ]
+      },
+      "Urban100/PSNR": {
+        "fp32": [
+          "B1",
+          "GlobalSkip",
+          "Baseline",
+          "B2"
+        ],
+        "int8": [
+          "B1",
+          "B2",
+          "GlobalSkip",
+          "Baseline"
+        ],
+        "damage": [
+          "B1",
+          "B2",
+          "GlobalSkip",
+          "Baseline"
+        ]
+      },
+      "Urban100/SSIM": {
+        "fp32": [
+          "B1",
+          "GlobalSkip",
+          "Baseline",
+          "B2"
+        ],
+        "int8": [
+          "B1",
+          "B2",
+          "GlobalSkip",
+          "Baseline"
+        ],
+        "damage": [
+          "B1",
+          "B2",
+          "GlobalSkip",
+          "Baseline"
+        ]
+      }
+    }
+  },
+  "proxy_predictor": {
+    "n_proxy_target_pairs": 56,
+    "mean_tau_damage_proxy": 0.875,
+    "min_tau_damage_proxy": 0.3333333333333334,
+    "n_pairs_damage_beats_fp32": 56,
+    "n_pairs_damage_ties_fp32": 0,
+    "n_pairs_damage_loses_fp32": 0,
+    "mean_tau_fp32_same_block": -0.25000000000000006,
+    "mean_tau_fp32_other_block": -0.3214285714285715,
+    "wilcoxon_damage_gt_fp32_p": 3.07040175295631e-11,
+    "sign_test_p": 1.3877787807814457e-17,
+    "cheapest_probe": {
+      "description": "damage measured on the five Set5 images, any metric, used to rank for DIV2K-100 INT8 quality",
+      "n_pairs": 6,
+      "tau_damage": [
+        0.6666666666666669,
+        1.0,
+        0.6666666666666669,
+        1.0,
+        0.6666666666666669,
+        1.0
+      ],
+      "tau_fp32_baseline": [
+        -0.3333333333333334,
+        -0.6666666666666669,
+        -0.3333333333333334,
+        -0.6666666666666669,
+        -0.3333333333333334,
+        -0.6666666666666669
+      ],
+      "mean_tau_damage": 0.8333333333333335,
+      "mean_tau_fp32_baseline": -0.5000000000000001
+    }
+  },
+  "proxy_detail": [
+    {
+      "proxy_dataset": "DIV2K100",
+      "proxy_metric": "PSNR",
+      "target_dataset": "DIV2K100",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.6666666666666669,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "DIV2K100",
+      "proxy_metric": "PSNR",
+      "target_dataset": "Set5",
+      "target_metric": "LPIPS",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "DIV2K100",
+      "proxy_metric": "PSNR",
+      "target_dataset": "Set5",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -1.0,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "DIV2K100",
+      "proxy_metric": "PSNR",
+      "target_dataset": "Set5",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "DIV2K100",
+      "proxy_metric": "PSNR",
+      "target_dataset": "Urban100",
+      "target_metric": "LPIPS",
+      "tau_damage_proxy_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_target_vs_int8_target": 0.0,
+      "tau_fp32_proxy_vs_int8_target": 0.0
+    },
+    {
+      "proxy_dataset": "DIV2K100",
+      "proxy_metric": "PSNR",
+      "target_dataset": "Urban100",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "DIV2K100",
+      "proxy_metric": "PSNR",
+      "target_dataset": "Urban100",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "DIV2K100",
+      "proxy_metric": "SSIM",
+      "target_dataset": "DIV2K100",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 0.6666666666666669,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.3333333333333334
+    },
+    {
+      "proxy_dataset": "DIV2K100",
+      "proxy_metric": "SSIM",
+      "target_dataset": "Set5",
+      "target_metric": "LPIPS",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "DIV2K100",
+      "proxy_metric": "SSIM",
+      "target_dataset": "Set5",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -1.0,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "DIV2K100",
+      "proxy_metric": "SSIM",
+      "target_dataset": "Set5",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "DIV2K100",
+      "proxy_metric": "SSIM",
+      "target_dataset": "Urban100",
+      "target_metric": "LPIPS",
+      "tau_damage_proxy_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_target_vs_int8_target": 0.0,
+      "tau_fp32_proxy_vs_int8_target": 0.0
+    },
+    {
+      "proxy_dataset": "DIV2K100",
+      "proxy_metric": "SSIM",
+      "target_dataset": "Urban100",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "DIV2K100",
+      "proxy_metric": "SSIM",
+      "target_dataset": "Urban100",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "LPIPS",
+      "target_dataset": "DIV2K100",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 0.6666666666666669,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "LPIPS",
+      "target_dataset": "DIV2K100",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.6666666666666669,
+      "tau_fp32_proxy_vs_int8_target": -0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "LPIPS",
+      "target_dataset": "Set5",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -1.0,
+      "tau_fp32_proxy_vs_int8_target": -0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "LPIPS",
+      "target_dataset": "Set5",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "LPIPS",
+      "target_dataset": "Urban100",
+      "target_metric": "LPIPS",
+      "tau_damage_proxy_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_target_vs_int8_target": 0.0,
+      "tau_fp32_proxy_vs_int8_target": -1.0
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "LPIPS",
+      "target_dataset": "Urban100",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "LPIPS",
+      "target_dataset": "Urban100",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "PSNR",
+      "target_dataset": "DIV2K100",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 0.6666666666666669,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "PSNR",
+      "target_dataset": "DIV2K100",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.6666666666666669,
+      "tau_fp32_proxy_vs_int8_target": -1.0
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "PSNR",
+      "target_dataset": "Set5",
+      "target_metric": "LPIPS",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -1.0
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "PSNR",
+      "target_dataset": "Set5",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -1.0
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "PSNR",
+      "target_dataset": "Urban100",
+      "target_metric": "LPIPS",
+      "tau_damage_proxy_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_target_vs_int8_target": 0.0,
+      "tau_fp32_proxy_vs_int8_target": -0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "PSNR",
+      "target_dataset": "Urban100",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -1.0
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "PSNR",
+      "target_dataset": "Urban100",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -1.0
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "SSIM",
+      "target_dataset": "DIV2K100",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 0.6666666666666669,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": 0.0
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "SSIM",
+      "target_dataset": "DIV2K100",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.6666666666666669,
+      "tau_fp32_proxy_vs_int8_target": -0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "SSIM",
+      "target_dataset": "Set5",
+      "target_metric": "LPIPS",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "SSIM",
+      "target_dataset": "Set5",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -1.0,
+      "tau_fp32_proxy_vs_int8_target": -0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "SSIM",
+      "target_dataset": "Urban100",
+      "target_metric": "LPIPS",
+      "tau_damage_proxy_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_target_vs_int8_target": 0.0,
+      "tau_fp32_proxy_vs_int8_target": -0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "SSIM",
+      "target_dataset": "Urban100",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Set5",
+      "proxy_metric": "SSIM",
+      "target_dataset": "Urban100",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "LPIPS",
+      "target_dataset": "DIV2K100",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 0.6666666666666669,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "LPIPS",
+      "target_dataset": "DIV2K100",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.6666666666666669,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "LPIPS",
+      "target_dataset": "Set5",
+      "target_metric": "LPIPS",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "LPIPS",
+      "target_dataset": "Set5",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -1.0,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "LPIPS",
+      "target_dataset": "Set5",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "LPIPS",
+      "target_dataset": "Urban100",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "LPIPS",
+      "target_dataset": "Urban100",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": -0.6666666666666669
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "PSNR",
+      "target_dataset": "DIV2K100",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 0.6666666666666669,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": 0.6666666666666669
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "PSNR",
+      "target_dataset": "DIV2K100",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.6666666666666669,
+      "tau_fp32_proxy_vs_int8_target": 0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "PSNR",
+      "target_dataset": "Set5",
+      "target_metric": "LPIPS",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": 0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "PSNR",
+      "target_dataset": "Set5",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -1.0,
+      "tau_fp32_proxy_vs_int8_target": 0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "PSNR",
+      "target_dataset": "Set5",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": 0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "PSNR",
+      "target_dataset": "Urban100",
+      "target_metric": "LPIPS",
+      "tau_damage_proxy_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_target_vs_int8_target": 0.0,
+      "tau_fp32_proxy_vs_int8_target": 0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "PSNR",
+      "target_dataset": "Urban100",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": 0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "SSIM",
+      "target_dataset": "DIV2K100",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 0.6666666666666669,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": 0.6666666666666669
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "SSIM",
+      "target_dataset": "DIV2K100",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.6666666666666669,
+      "tau_fp32_proxy_vs_int8_target": 0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "SSIM",
+      "target_dataset": "Set5",
+      "target_metric": "LPIPS",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": 0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "SSIM",
+      "target_dataset": "Set5",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -1.0,
+      "tau_fp32_proxy_vs_int8_target": 0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "SSIM",
+      "target_dataset": "Set5",
+      "target_metric": "SSIM",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": -0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": 0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "SSIM",
+      "target_dataset": "Urban100",
+      "target_metric": "LPIPS",
+      "tau_damage_proxy_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_target_vs_int8_target": 0.0,
+      "tau_fp32_proxy_vs_int8_target": 0.3333333333333334
+    },
+    {
+      "proxy_dataset": "Urban100",
+      "proxy_metric": "SSIM",
+      "target_dataset": "Urban100",
+      "target_metric": "PSNR",
+      "tau_damage_proxy_vs_int8_target": 1.0,
+      "tau_fp32_target_vs_int8_target": 0.3333333333333334,
+      "tau_fp32_proxy_vs_int8_target": 0.3333333333333334
+    }
+  ],
+  "gap_scales": {
+    "basis": "the 48 architecture-pair by DATASET-METRIC-BLOCK comparisons (8 blocks x 6 pairs), each block aggregated over the three seeds. This is NOT the 48 pair-by-per-image-set tally of deployment_gap_probe.json; the two bases give 43 and 41 cells with the damage gap larger and must never be interchanged",
+    "n_pairs": 48,
+    "n_with_finite_ratio": 48,
+    "median_damage_over_fp32": 6.475939128421353,
+    "ci95_median": [
+      2.938083162129722,
+      15.011869111887533
+    ],
+    "quartiles": [
+      1.7336040385917522,
+      6.475939128421353,
+      63.909638549971355
+    ],
+    "n_damage_gap_larger": 43,
+    "frac_damage_gap_larger": 0.8958333333333334,
+    "sign_test_p": 6.840242150474297e-09,
+    "n_order_preserved": 18,
+    "n_order_reversed": 30,
+    "bootstrap_draws": 20000
+  },
+  "gap_detail": [
+    {
+      "dataset": "DIV2K100",
+      "metric": "PSNR",
+      "pair": "B1-B2",
+      "gap_fp32": 0.004939000000000249,
+      "gap_int8": 0.00832099999999869,
+      "gap_damage": -0.003380000000000001,
+      "abs_gap_fp32": 0.004939000000000249,
+      "abs_gap_damage": 0.003380000000000001,
+      "damage_over_fp32": 0.684349058513835,
+      "order_preserved": true
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "PSNR",
+      "pair": "B1-Baseline",
+      "gap_fp32": -0.0228439999999992,
+      "gap_int8": 0.00920499999999791,
+      "gap_damage": -0.032048,
+      "abs_gap_fp32": 0.0228439999999992,
+      "abs_gap_damage": 0.032048,
+      "damage_over_fp32": 1.4029066713360674,
+      "order_preserved": false
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "PSNR",
+      "pair": "B1-GlobalSkip",
+      "gap_fp32": -0.02186800000000133,
+      "gap_int8": 0.00034600000000040154,
+      "gap_damage": -0.022213000000000004,
+      "abs_gap_fp32": 0.02186800000000133,
+      "abs_gap_damage": 0.022213000000000004,
+      "damage_over_fp32": 1.015776477044021,
+      "order_preserved": false
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "PSNR",
+      "pair": "B2-Baseline",
+      "gap_fp32": -0.027782999999999447,
+      "gap_int8": 0.0008839999999992187,
+      "gap_damage": -0.028668,
+      "abs_gap_fp32": 0.027782999999999447,
+      "abs_gap_damage": 0.028668,
+      "damage_over_fp32": 1.0318540114458687,
+      "order_preserved": false
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "PSNR",
+      "pair": "B2-GlobalSkip",
+      "gap_fp32": -0.02680700000000158,
+      "gap_int8": -0.007974999999998289,
+      "gap_damage": -0.018833000000000003,
+      "abs_gap_fp32": 0.02680700000000158,
+      "abs_gap_damage": 0.018833000000000003,
+      "damage_over_fp32": 0.7025403812436637,
+      "order_preserved": true
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "PSNR",
+      "pair": "Baseline-GlobalSkip",
+      "gap_fp32": 0.0009759999999978675,
+      "gap_int8": -0.008858999999997508,
+      "gap_damage": 0.009834999999999997,
+      "abs_gap_fp32": 0.0009759999999978675,
+      "abs_gap_damage": 0.009834999999999997,
+      "damage_over_fp32": 10.076844262317096,
+      "order_preserved": false
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "SSIM",
+      "pair": "B1-B2",
+      "gap_fp32": 3.000000000086267e-06,
+      "gap_int8": 0.0004999999999999449,
+      "gap_damage": -0.0004959999999999999,
+      "abs_gap_fp32": 3.000000000086267e-06,
+      "abs_gap_damage": 0.0004959999999999999,
+      "damage_over_fp32": 165.33333332857904,
+      "order_preserved": true
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "SSIM",
+      "pair": "B1-Baseline",
+      "gap_fp32": -0.0006169999999999787,
+      "gap_int8": 0.0020940000000000403,
+      "gap_damage": -0.00271,
+      "abs_gap_fp32": 0.0006169999999999787,
+      "abs_gap_damage": 0.00271,
+      "damage_over_fp32": 4.3922204213939935,
+      "order_preserved": false
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "SSIM",
+      "pair": "B1-GlobalSkip",
+      "gap_fp32": -0.0005279999999999729,
+      "gap_int8": 0.0012759999999999438,
+      "gap_damage": -0.0018029999999999995,
+      "abs_gap_fp32": 0.0005279999999999729,
+      "abs_gap_damage": 0.0018029999999999995,
+      "damage_over_fp32": 3.414772727272901,
+      "order_preserved": false
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "SSIM",
+      "pair": "B2-Baseline",
+      "gap_fp32": -0.0006200000000000649,
+      "gap_int8": 0.0015940000000000953,
+      "gap_damage": -0.0022140000000000003,
+      "abs_gap_fp32": 0.0006200000000000649,
+      "abs_gap_damage": 0.0022140000000000003,
+      "damage_over_fp32": 3.5709677419351102,
+      "order_preserved": false
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "SSIM",
+      "pair": "B2-GlobalSkip",
+      "gap_fp32": -0.0005310000000000592,
+      "gap_int8": 0.0007759999999999989,
+      "gap_damage": -0.0013069999999999996,
+      "abs_gap_fp32": 0.0005310000000000592,
+      "abs_gap_damage": 0.0013069999999999996,
+      "damage_over_fp32": 2.461393596986542,
+      "order_preserved": false
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "SSIM",
+      "pair": "Baseline-GlobalSkip",
+      "gap_fp32": 8.900000000000574e-05,
+      "gap_int8": -0.0008180000000000964,
+      "gap_damage": 0.0009070000000000007,
+      "abs_gap_fp32": 8.900000000000574e-05,
+      "abs_gap_damage": 0.0009070000000000007,
+      "damage_over_fp32": 10.191011235954406,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Set5",
+      "metric": "LPIPS",
+      "pair": "B1-B2",
+      "gap_fp32": -7.785459359488378e-05,
+      "gap_int8": 0.013075256347656272,
+      "gap_damage": -0.013153110941251118,
+      "abs_gap_fp32": 7.785459359488378e-05,
+      "abs_gap_damage": 0.013153110941251118,
+      "damage_over_fp32": 168.94457133375204,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Set5",
+      "metric": "LPIPS",
+      "pair": "B1-Baseline",
+      "gap_fp32": -0.00026155908902486535,
+      "gap_int8": 0.05570504466692611,
+      "gap_damage": -0.05596660375595093,
+      "abs_gap_fp32": 0.00026155908902486535,
+      "abs_gap_damage": 0.05596660375595093,
+      "damage_over_fp32": 213.97307952326756,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Set5",
+      "metric": "LPIPS",
+      "pair": "B1-GlobalSkip",
+      "gap_fp32": 8.887549241387571e-06,
+      "gap_int8": 0.03953817884127303,
+      "gap_damage": -0.0395292912920316,
+      "abs_gap_fp32": 8.887549241387571e-06,
+      "abs_gap_damage": 0.0395292912920316,
+      "damage_over_fp32": 4447.715587099248,
+      "order_preserved": true
+    },
+    {
+      "dataset": "Set5",
+      "metric": "LPIPS",
+      "pair": "B2-Baseline",
+      "gap_fp32": -0.00018370449542998157,
+      "gap_int8": 0.042629788319269835,
+      "gap_damage": -0.042813492814699816,
+      "abs_gap_fp32": 0.00018370449542998157,
+      "abs_gap_damage": 0.042813492814699816,
+      "damage_over_fp32": 233.0563153312601,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Set5",
+      "metric": "LPIPS",
+      "pair": "B2-GlobalSkip",
+      "gap_fp32": 8.674214283627135e-05,
+      "gap_int8": 0.02646292249361676,
+      "gap_damage": -0.026376180350780487,
+      "abs_gap_fp32": 8.674214283627135e-05,
+      "abs_gap_damage": 0.026376180350780487,
+      "damage_over_fp32": 304.075729378353,
+      "order_preserved": true
+    },
+    {
+      "dataset": "Set5",
+      "metric": "LPIPS",
+      "pair": "Baseline-GlobalSkip",
+      "gap_fp32": 0.0002704466382662529,
+      "gap_int8": -0.016166865825653076,
+      "gap_damage": 0.01643731246391933,
+      "abs_gap_fp32": 0.0002704466382662529,
+      "abs_gap_damage": 0.01643731246391933,
+      "damage_over_fp32": 60.77839447106347,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Set5",
+      "metric": "PSNR",
+      "pair": "B1-B2",
+      "gap_fp32": -0.003918933333331154,
+      "gap_int8": 0.0029057333333319946,
+      "gap_damage": -0.006824533333333337,
+      "abs_gap_fp32": 0.003918933333331154,
+      "abs_gap_damage": 0.006824533333333337,
+      "damage_over_fp32": 1.741426238433196,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Set5",
+      "metric": "PSNR",
+      "pair": "B1-Baseline",
+      "gap_fp32": -0.005948066666665142,
+      "gap_int8": 0.02358819999999895,
+      "gap_damage": -0.029536333333333335,
+      "abs_gap_fp32": 0.005948066666665142,
+      "abs_gap_damage": 0.029536333333333335,
+      "damage_over_fp32": 4.965703141638332,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Set5",
+      "metric": "PSNR",
+      "pair": "B1-GlobalSkip",
+      "gap_fp32": -0.005148599999998282,
+      "gap_int8": 0.011496400000002183,
+      "gap_damage": -0.01664486666666667,
+      "abs_gap_fp32": 0.005148599999998282,
+      "abs_gap_damage": 0.01664486666666667,
+      "damage_over_fp32": 3.2328917893548197,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Set5",
+      "metric": "PSNR",
+      "pair": "B2-Baseline",
+      "gap_fp32": -0.002029133333333988,
+      "gap_int8": 0.020682466666666954,
+      "gap_damage": -0.022711799999999997,
+      "abs_gap_fp32": 0.002029133333333988,
+      "abs_gap_damage": 0.022711799999999997,
+      "damage_over_fp32": 11.192857377530311,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Set5",
+      "metric": "PSNR",
+      "pair": "B2-GlobalSkip",
+      "gap_fp32": -0.0012296666666671285,
+      "gap_int8": 0.008590666666670188,
+      "gap_damage": -0.009820333333333334,
+      "abs_gap_fp32": 0.0012296666666671285,
+      "abs_gap_damage": 0.009820333333333334,
+      "damage_over_fp32": 7.986175115204374,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Set5",
+      "metric": "PSNR",
+      "pair": "Baseline-GlobalSkip",
+      "gap_fp32": 0.0007994666666668593,
+      "gap_int8": -0.012091799999996766,
+      "gap_damage": 0.012891466666666664,
+      "abs_gap_fp32": 0.0007994666666668593,
+      "abs_gap_damage": 0.012891466666666664,
+      "damage_over_fp32": 16.12508338892206,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Set5",
+      "metric": "SSIM",
+      "pair": "B1-B2",
+      "gap_fp32": 1.1866666666637826e-05,
+      "gap_int8": 0.0008818000000000437,
+      "gap_damage": -0.0008698666666666667,
+      "abs_gap_fp32": 1.1866666666637826e-05,
+      "abs_gap_damage": 0.0008698666666666667,
+      "damage_over_fp32": 73.30337078669501,
+      "order_preserved": true
+    },
+    {
+      "dataset": "Set5",
+      "metric": "SSIM",
+      "pair": "B1-Baseline",
+      "gap_fp32": -2.3200000000000998e-05,
+      "gap_int8": 0.0036416000000000226,
+      "gap_damage": -0.003665,
+      "abs_gap_fp32": 2.3200000000000998e-05,
+      "abs_gap_damage": 0.003665,
+      "damage_over_fp32": 157.97413793102768,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Set5",
+      "metric": "SSIM",
+      "pair": "B1-GlobalSkip",
+      "gap_fp32": 3.733333333366673e-06,
+      "gap_int8": 0.00245866666666672,
+      "gap_damage": -0.0024549333333333334,
+      "abs_gap_fp32": 3.733333333366673e-06,
+      "abs_gap_damage": 0.0024549333333333334,
+      "damage_over_fp32": 657.5714285655563,
+      "order_preserved": true
+    },
+    {
+      "dataset": "Set5",
+      "metric": "SSIM",
+      "pair": "B2-Baseline",
+      "gap_fp32": -3.5066666666638824e-05,
+      "gap_int8": 0.002759799999999979,
+      "gap_damage": -0.002795133333333333,
+      "abs_gap_fp32": 3.5066666666638824e-05,
+      "abs_gap_damage": 0.002795133333333333,
+      "damage_over_fp32": 79.70912547534846,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Set5",
+      "metric": "SSIM",
+      "pair": "B2-GlobalSkip",
+      "gap_fp32": -8.133333333271153e-06,
+      "gap_int8": 0.0015768666666666764,
+      "gap_damage": -0.0015850666666666667,
+      "abs_gap_fp32": 8.133333333271153e-06,
+      "abs_gap_damage": 0.0015850666666666667,
+      "damage_over_fp32": 194.88524590312926,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Set5",
+      "metric": "SSIM",
+      "pair": "Baseline-GlobalSkip",
+      "gap_fp32": 2.693333333336767e-05,
+      "gap_int8": -0.0011829333333333025,
+      "gap_damage": 0.0012100666666666664,
+      "abs_gap_fp32": 2.693333333336767e-05,
+      "abs_gap_damage": 0.0012100666666666664,
+      "damage_over_fp32": 44.92821782172489,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "LPIPS",
+      "pair": "B1-B2",
+      "gap_fp32": -0.0011049830913543723,
+      "gap_int8": 0.0003274186452229544,
+      "gap_damage": -0.0014324017365773514,
+      "abs_gap_fp32": 0.0011049830913543723,
+      "abs_gap_damage": 0.0014324017365773514,
+      "damage_over_fp32": 1.2963110003988059,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "LPIPS",
+      "pair": "B1-Baseline",
+      "gap_fp32": -0.0037985045214494195,
+      "gap_int8": 0.002387926826874387,
+      "gap_damage": -0.006186431348323822,
+      "abs_gap_fp32": 0.0037985045214494195,
+      "abs_gap_damage": 0.006186431348323822,
+      "damage_over_fp32": 1.6286491995442527,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "LPIPS",
+      "pair": "B1-GlobalSkip",
+      "gap_fp32": -0.003991543600956604,
+      "gap_int8": -0.0007303229967753344,
+      "gap_damage": -0.003261220604181289,
+      "abs_gap_fp32": 0.003991543600956604,
+      "abs_gap_damage": 0.003261220604181289,
+      "damage_over_fp32": 0.8170324391294919,
+      "order_preserved": true
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "LPIPS",
+      "pair": "B2-Baseline",
+      "gap_fp32": -0.002693521430095047,
+      "gap_int8": 0.0020605081816514326,
+      "gap_damage": -0.00475402961174647,
+      "abs_gap_fp32": 0.002693521430095047,
+      "abs_gap_damage": 0.00475402961174647,
+      "damage_over_fp32": 1.764986741382159,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "LPIPS",
+      "pair": "B2-GlobalSkip",
+      "gap_fp32": -0.0028865605096022318,
+      "gap_int8": -0.0010577416419982888,
+      "gap_damage": -0.0018288188676039378,
+      "abs_gap_fp32": 0.0028865605096022318,
+      "abs_gap_damage": 0.0018288188676039378,
+      "damage_over_fp32": 0.6335633226881321,
+      "order_preserved": true
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "LPIPS",
+      "pair": "Baseline-GlobalSkip",
+      "gap_fp32": -0.00019303907950718457,
+      "gap_int8": -0.0031182498236497214,
+      "gap_damage": 0.0029252107441425325,
+      "abs_gap_fp32": 0.00019303907950718457,
+      "abs_gap_damage": 0.0029252107441425325,
+      "damage_over_fp32": 15.153464011589742,
+      "order_preserved": true
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "PSNR",
+      "pair": "B1-B2",
+      "gap_fp32": 0.006590663333334135,
+      "gap_int8": 0.006703206666667683,
+      "gap_damage": -0.00011255333333333364,
+      "abs_gap_fp32": 0.006590663333334135,
+      "abs_gap_damage": 0.00011255333333333364,
+      "damage_over_fp32": 0.017077694253333116,
+      "order_preserved": true
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "PSNR",
+      "pair": "B1-Baseline",
+      "gap_fp32": 0.0038452866666673913,
+      "gap_int8": 0.012605676666666454,
+      "gap_damage": -0.008760326666666669,
+      "abs_gap_fp32": 0.0038452866666673913,
+      "abs_gap_damage": 0.008760326666666669,
+      "damage_over_fp32": 2.278198591175262,
+      "order_preserved": true
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "PSNR",
+      "pair": "B1-GlobalSkip",
+      "gap_fp32": 0.003090096666664266,
+      "gap_int8": 0.008374613333334224,
+      "gap_damage": -0.00528449,
+      "abs_gap_fp32": 0.003090096666664266,
+      "abs_gap_damage": 0.00528449,
+      "damage_over_fp32": 1.7101374390674204,
+      "order_preserved": true
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "PSNR",
+      "pair": "B2-Baseline",
+      "gap_fp32": -0.0027453766666667434,
+      "gap_int8": 0.005902469999998772,
+      "gap_damage": -0.008647773333333334,
+      "abs_gap_fp32": 0.0027453766666667434,
+      "abs_gap_damage": 0.008647773333333334,
+      "damage_over_fp32": 3.149940566746673,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "PSNR",
+      "pair": "B2-GlobalSkip",
+      "gap_fp32": -0.0035005666666698687,
+      "gap_int8": 0.0016714066666665417,
+      "gap_damage": -0.0051719366666666666,
+      "abs_gap_fp32": 0.0035005666666698687,
+      "abs_gap_damage": 0.0051719366666666666,
+      "damage_over_fp32": 1.4774569831537567,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "PSNR",
+      "pair": "Baseline-GlobalSkip",
+      "gap_fp32": -0.0007551900000031253,
+      "gap_int8": -0.00423106333333223,
+      "gap_damage": 0.0034758366666666676,
+      "abs_gap_fp32": 0.0007551900000031253,
+      "abs_gap_damage": 0.0034758366666666676,
+      "damage_over_fp32": 4.60259890445091,
+      "order_preserved": true
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "SSIM",
+      "pair": "B1-B2",
+      "gap_fp32": 0.0002208266666666736,
+      "gap_int8": 0.0007287500000000557,
+      "gap_damage": -0.0005078999999999999,
+      "abs_gap_fp32": 0.0002208266666666736,
+      "abs_gap_damage": 0.0005078999999999999,
+      "damage_over_fp32": 2.2999939620818015,
+      "order_preserved": true
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "SSIM",
+      "pair": "B1-Baseline",
+      "gap_fp32": 0.0001524966666667238,
+      "gap_int8": 0.00244178000000006,
+      "gap_damage": -0.00228926,
+      "abs_gap_fp32": 0.0001524966666667238,
+      "abs_gap_damage": 0.00228926,
+      "damage_over_fp32": 15.011869111887533,
+      "order_preserved": true
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "SSIM",
+      "pair": "B1-GlobalSkip",
+      "gap_fp32": 0.00014427333333333348,
+      "gap_int8": 0.0017167766666666973,
+      "gap_damage": -0.0015725466666666665,
+      "abs_gap_fp32": 0.00014427333333333348,
+      "abs_gap_damage": 0.0015725466666666665,
+      "damage_over_fp32": 10.899773577930768,
+      "order_preserved": true
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "SSIM",
+      "pair": "B2-Baseline",
+      "gap_fp32": -6.832999999994982e-05,
+      "gap_int8": 0.0017130300000000043,
+      "gap_damage": -0.00178136,
+      "abs_gap_fp32": 6.832999999994982e-05,
+      "abs_gap_damage": 0.00178136,
+      "damage_over_fp32": 26.06995463195241,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "SSIM",
+      "pair": "B2-GlobalSkip",
+      "gap_fp32": -7.655333333334013e-05,
+      "gap_int8": 0.0009880266666666415,
+      "gap_damage": -0.0010646466666666666,
+      "abs_gap_fp32": 7.655333333334013e-05,
+      "abs_gap_damage": 0.0010646466666666666,
+      "damage_over_fp32": 13.907254201862388,
+      "order_preserved": false
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "SSIM",
+      "pair": "Baseline-GlobalSkip",
+      "gap_fp32": -8.223333333390315e-06,
+      "gap_int8": -0.0007250033333333628,
+      "gap_damage": 0.0007167133333333335,
+      "abs_gap_fp32": 8.223333333390315e-06,
+      "abs_gap_damage": 0.0007167133333333335,
+      "damage_over_fp32": 87.15605999128908,
+      "order_preserved": true
+    }
+  ],
+  "variance_amplification": {
+    "n_cells": 32,
+    "n_amplified": 28,
+    "median_amplification": 3.588144303319782,
+    "ci95_median_amplification": [
+      2.3803559657218196,
+      7.950432102236736
+    ],
+    "geometric_mean_amplification": 4.942965646411499,
+    "min_amplification": 0.049363789667330994,
+    "max_amplification": 299.0746887421054,
+    "sign_test_p_one_sided": 9.650597348809242e-06,
+    "wilcoxon_p_one_sided": 2.010725438594818e-06,
+    "per_model_median_amplification": {
+      "B1": 2.1337514841102556,
+      "B2": 3.4666525544012745,
+      "Baseline": 9.978308079666943,
+      "GlobalSkip": 6.166906193392876
+    },
+    "amplification_order_least_first": [
+      "B1",
+      "B2",
+      "GlobalSkip",
+      "Baseline"
+    ],
+    "bootstrap_draws": 20000,
+    "damage_order_least_first": [
+      "B1",
+      "B2",
+      "GlobalSkip",
+      "Baseline"
+    ],
+    "tau_amplification_vs_damage_order": 1.0
+  },
+  "seed_budget": [
+    {
+      "metric": "PSNR",
+      "precision": "FP32",
+      "pair": "GlobalSkip-Baseline",
+      "gap": 0.0009759999999978675,
+      "pooled_sd": 0.0038525220959781657,
+      "standardised_effect": 0.2533405326907174,
+      "seeds_needed": 123
+    },
+    {
+      "metric": "PSNR",
+      "precision": "INT8",
+      "pair": "GlobalSkip-Baseline",
+      "gap": 0.008858999999997508,
+      "pooled_sd": 0.008739296310344445,
+      "standardised_effect": 1.013697177141296,
+      "seeds_needed": 8
+    },
+    {
+      "metric": "PSNR",
+      "precision": "FP32",
+      "pair": "B1-B2",
+      "gap": 0.004939000000000249,
+      "pooled_sd": 0.005086977737321051,
+      "standardised_effect": 0.9709104806503966,
+      "seeds_needed": 9
+    },
+    {
+      "metric": "PSNR",
+      "precision": "INT8",
+      "pair": "B1-B2",
+      "gap": 0.00832099999999869,
+      "pooled_sd": 0.0051117985093311336,
+      "standardised_effect": 1.6278028143733454,
+      "seeds_needed": 3
+    },
+    {
+      "metric": "SSIM",
+      "precision": "FP32",
+      "pair": "GlobalSkip-Baseline",
+      "gap": 8.900000000000574e-05,
+      "pooled_sd": 7.003570517957252e-05,
+      "standardised_effect": 1.270780379405169,
+      "seeds_needed": 5
+    },
+    {
+      "metric": "SSIM",
+      "precision": "INT8",
+      "pair": "GlobalSkip-Baseline",
+      "gap": 0.0008180000000000964,
+      "pooled_sd": 0.00032776821078316917,
+      "standardised_effect": 2.495666062445677,
+      "seeds_needed": 2
+    },
+    {
+      "metric": "SSIM",
+      "precision": "FP32",
+      "pair": "B1-B2",
+      "gap": 3.000000000086267e-06,
+      "pooled_sd": 6.675327707311455e-05,
+      "standardised_effect": 0.04494161382969081,
+      "seeds_needed": 3887
+    },
+    {
+      "metric": "SSIM",
+      "precision": "INT8",
+      "pair": "B1-B2",
+      "gap": 0.0004999999999999449,
+      "pooled_sd": 0.00020150558304920485,
+      "standardised_effect": 2.4813208271150082,
+      "seeds_needed": 2
+    }
+  ]
+}

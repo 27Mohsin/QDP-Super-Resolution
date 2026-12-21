@@ -1,0 +1,495 @@
+{
+  "description": "Kendall tau between the FP32 and the INT8 architecture ranking, per dataset and metric; ordering of the same architectures by PTQ damage; per-seed tau on DIV2K; and one-way ANOVA across architectures over three seeds.",
+  "models": [
+    "B1",
+    "B2",
+    "Baseline",
+    "GlobalSkip"
+  ],
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "summary": {
+    "n_blocks": 8,
+    "mean_kendall_tau": -0.25000000000000006,
+    "min_kendall_tau": -1.0,
+    "blocks_with_tau_le_zero": 6,
+    "blocks_where_fp32_best_is_int8_worst": 5,
+    "baseline_int8_last_in_blocks": 8,
+    "damage_ordering_blocks": 8,
+    "damage_ordering_distinct": 1,
+    "damage_ordering_modal": "B1|B2|GlobalSkip|Baseline"
+  },
+  "ranking_blocks": [
+    {
+      "dataset": "DIV2K100",
+      "metric": "PSNR",
+      "kendall_tau": -0.3333333333333334,
+      "kendall_p": 0.75,
+      "fp32_order": "Baseline|GlobalSkip|B1|B2",
+      "int8_order": "B1|GlobalSkip|B2|Baseline",
+      "fp32_best": "Baseline",
+      "int8_best": "B1",
+      "fp32_worst": "B2",
+      "int8_worst": "Baseline",
+      "fp32_best_is_int8_worst": true,
+      "baseline_fp32_rank": 1,
+      "baseline_int8_rank": 4,
+      "b1_fp32_rank": 3,
+      "b1_int8_rank": 1
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "SSIM",
+      "kendall_tau": -0.6666666666666669,
+      "kendall_p": 0.3333333333333333,
+      "fp32_order": "Baseline|GlobalSkip|B1|B2",
+      "int8_order": "B1|B2|GlobalSkip|Baseline",
+      "fp32_best": "Baseline",
+      "int8_best": "B1",
+      "fp32_worst": "B2",
+      "int8_worst": "Baseline",
+      "fp32_best_is_int8_worst": true,
+      "baseline_fp32_rank": 1,
+      "baseline_int8_rank": 4,
+      "b1_fp32_rank": 3,
+      "b1_int8_rank": 1
+    },
+    {
+      "dataset": "Set5",
+      "metric": "PSNR",
+      "kendall_tau": -1.0,
+      "kendall_p": 0.08333333333333333,
+      "fp32_order": "Baseline|GlobalSkip|B2|B1",
+      "int8_order": "B1|B2|GlobalSkip|Baseline",
+      "fp32_best": "Baseline",
+      "int8_best": "B1",
+      "fp32_worst": "B1",
+      "int8_worst": "Baseline",
+      "fp32_best_is_int8_worst": true,
+      "baseline_fp32_rank": 1,
+      "baseline_int8_rank": 4,
+      "b1_fp32_rank": 4,
+      "b1_int8_rank": 1
+    },
+    {
+      "dataset": "Set5",
+      "metric": "SSIM",
+      "kendall_tau": -0.3333333333333334,
+      "kendall_p": 0.75,
+      "fp32_order": "Baseline|B1|GlobalSkip|B2",
+      "int8_order": "B1|B2|GlobalSkip|Baseline",
+      "fp32_best": "Baseline",
+      "int8_best": "B1",
+      "fp32_worst": "B2",
+      "int8_worst": "Baseline",
+      "fp32_best_is_int8_worst": true,
+      "baseline_fp32_rank": 1,
+      "baseline_int8_rank": 4,
+      "b1_fp32_rank": 2,
+      "b1_int8_rank": 1
+    },
+    {
+      "dataset": "Set5",
+      "metric": "LPIPS",
+      "kendall_tau": -0.3333333333333334,
+      "kendall_p": 0.75,
+      "fp32_order": "Baseline|B2|B1|GlobalSkip",
+      "int8_order": "B1|B2|GlobalSkip|Baseline",
+      "fp32_best": "Baseline",
+      "int8_best": "B1",
+      "fp32_worst": "GlobalSkip",
+      "int8_worst": "Baseline",
+      "fp32_best_is_int8_worst": true,
+      "baseline_fp32_rank": 1,
+      "baseline_int8_rank": 4,
+      "b1_fp32_rank": 3,
+      "b1_int8_rank": 1
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "PSNR",
+      "kendall_tau": 0.3333333333333334,
+      "kendall_p": 0.75,
+      "fp32_order": "B1|GlobalSkip|Baseline|B2",
+      "int8_order": "B1|B2|GlobalSkip|Baseline",
+      "fp32_best": "B1",
+      "int8_best": "B1",
+      "fp32_worst": "B2",
+      "int8_worst": "Baseline",
+      "fp32_best_is_int8_worst": false,
+      "baseline_fp32_rank": 3,
+      "baseline_int8_rank": 4,
+      "b1_fp32_rank": 1,
+      "b1_int8_rank": 1
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "SSIM",
+      "kendall_tau": 0.3333333333333334,
+      "kendall_p": 0.75,
+      "fp32_order": "B1|GlobalSkip|Baseline|B2",
+      "int8_order": "B1|B2|GlobalSkip|Baseline",
+      "fp32_best": "B1",
+      "int8_best": "B1",
+      "fp32_worst": "B2",
+      "int8_worst": "Baseline",
+      "fp32_best_is_int8_worst": false,
+      "baseline_fp32_rank": 3,
+      "baseline_int8_rank": 4,
+      "b1_fp32_rank": 1,
+      "b1_int8_rank": 1
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "LPIPS",
+      "kendall_tau": 0.0,
+      "kendall_p": 1.0,
+      "fp32_order": "GlobalSkip|Baseline|B2|B1",
+      "int8_order": "GlobalSkip|B1|B2|Baseline",
+      "fp32_best": "GlobalSkip",
+      "int8_best": "GlobalSkip",
+      "fp32_worst": "B1",
+      "int8_worst": "Baseline",
+      "fp32_best_is_int8_worst": false,
+      "baseline_fp32_rank": 2,
+      "baseline_int8_rank": 4,
+      "b1_fp32_rank": 4,
+      "b1_int8_rank": 2
+    }
+  ],
+  "per_seed": [
+    {
+      "dataset": "DIV2K100",
+      "metric": "PSNR",
+      "seed": 42,
+      "kendall_tau": 0.0,
+      "kendall_p": 1.0,
+      "fp32_order": [
+        "GlobalSkip",
+        "Baseline",
+        "B1",
+        "B2"
+      ],
+      "int8_order": [
+        "B1",
+        "GlobalSkip",
+        "B2",
+        "Baseline"
+      ]
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "PSNR",
+      "seed": 123,
+      "kendall_tau": 0.0,
+      "kendall_p": 1.0,
+      "fp32_order": [
+        "Baseline",
+        "GlobalSkip",
+        "B1",
+        "B2"
+      ],
+      "int8_order": [
+        "GlobalSkip",
+        "B1",
+        "B2",
+        "Baseline"
+      ]
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "PSNR",
+      "seed": 2026,
+      "kendall_tau": 0.6666666666666669,
+      "kendall_p": 0.3333333333333333,
+      "fp32_order": [
+        "Baseline",
+        "GlobalSkip",
+        "B2",
+        "B1"
+      ],
+      "int8_order": [
+        "Baseline",
+        "GlobalSkip",
+        "B1",
+        "B2"
+      ]
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "SSIM",
+      "seed": 42,
+      "kendall_tau": -0.3333333333333334,
+      "kendall_p": 0.75,
+      "fp32_order": [
+        "GlobalSkip",
+        "Baseline",
+        "B1",
+        "B2"
+      ],
+      "int8_order": [
+        "B1",
+        "B2",
+        "GlobalSkip",
+        "Baseline"
+      ]
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "SSIM",
+      "seed": 123,
+      "kendall_tau": -0.6666666666666669,
+      "kendall_p": 0.3333333333333333,
+      "fp32_order": [
+        "Baseline",
+        "GlobalSkip",
+        "B1",
+        "B2"
+      ],
+      "int8_order": [
+        "B1",
+        "B2",
+        "GlobalSkip",
+        "Baseline"
+      ]
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "SSIM",
+      "seed": 2026,
+      "kendall_tau": -1.0,
+      "kendall_p": 0.08333333333333333,
+      "fp32_order": [
+        "Baseline",
+        "GlobalSkip",
+        "B2",
+        "B1"
+      ],
+      "int8_order": [
+        "B1",
+        "B2",
+        "GlobalSkip",
+        "Baseline"
+      ]
+    }
+  ],
+  "damage_orderings": [
+    {
+      "dataset": "DIV2K100",
+      "metric": "PSNR drop",
+      "ordering": [
+        "B1",
+        "B2",
+        "GlobalSkip",
+        "Baseline"
+      ],
+      "values": {
+        "B1": 0.031255,
+        "B2": 0.034635,
+        "Baseline": 0.063303,
+        "GlobalSkip": 0.053468
+      }
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "SSIM drop",
+      "ordering": [
+        "B1",
+        "B2",
+        "GlobalSkip",
+        "Baseline"
+      ],
+      "values": {
+        "B1": 0.002566,
+        "B2": 0.003062,
+        "Baseline": 0.005276,
+        "GlobalSkip": 0.004369
+      }
+    },
+    {
+      "dataset": "Set5",
+      "metric": "PSNR drop",
+      "ordering": [
+        "B1",
+        "B2",
+        "GlobalSkip",
+        "Baseline"
+      ],
+      "values": {
+        "B1": 0.024850466666666664,
+        "B2": 0.031675,
+        "Baseline": 0.0543868,
+        "GlobalSkip": 0.041495333333333335
+      }
+    },
+    {
+      "dataset": "Set5",
+      "metric": "SSIM drop",
+      "ordering": [
+        "B1",
+        "B2",
+        "GlobalSkip",
+        "Baseline"
+      ],
+      "values": {
+        "B1": 0.0037765999999999997,
+        "B2": 0.0046464666666666665,
+        "Baseline": 0.0074416,
+        "GlobalSkip": 0.006231533333333333
+      }
+    },
+    {
+      "dataset": "Set5",
+      "metric": "LPIPS delta",
+      "ordering": [
+        "B1",
+        "B2",
+        "GlobalSkip",
+        "Baseline"
+      ],
+      "values": {
+        "B1": 0.020810770491758983,
+        "B2": 0.0339638814330101,
+        "Baseline": 0.07677737424770992,
+        "GlobalSkip": 0.06034006178379059
+      }
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "PSNR drop",
+      "ordering": [
+        "B1",
+        "B2",
+        "GlobalSkip",
+        "Baseline"
+      ],
+      "values": {
+        "B1": 0.0077822333333333335,
+        "B2": 0.007894786666666667,
+        "Baseline": 0.01654256,
+        "GlobalSkip": 0.013066723333333334
+      }
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "SSIM drop",
+      "ordering": [
+        "B1",
+        "B2",
+        "GlobalSkip",
+        "Baseline"
+      ],
+      "values": {
+        "B1": 0.00226282,
+        "B2": 0.00277072,
+        "Baseline": 0.00455208,
+        "GlobalSkip": 0.0038353666666666665
+      }
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "LPIPS delta",
+      "ordering": [
+        "B1",
+        "B2",
+        "GlobalSkip",
+        "Baseline"
+      ],
+      "values": {
+        "B1": -0.00391483058532079,
+        "B2": -0.002482428848743439,
+        "Baseline": 0.0022716007630030313,
+        "GlobalSkip": -0.000653609981139501
+      }
+    }
+  ],
+  "anova": [
+    {
+      "dataset": "DIV2K100",
+      "quantity": "FP32 PSNR",
+      "f_stat": 30.890268134345767,
+      "p_value": 9.496703129064498e-05
+    },
+    {
+      "dataset": "DIV2K100",
+      "quantity": "INT8 PSNR",
+      "f_stat": 1.4485034075716792,
+      "p_value": 0.2994527140889323
+    },
+    {
+      "dataset": "DIV2K100",
+      "quantity": "PTQ PSNR drop",
+      "f_stat": 11.886086722168203,
+      "p_value": 0.0025627562361128565
+    },
+    {
+      "dataset": "DIV2K100",
+      "quantity": "FP32 SSIM",
+      "f_stat": 71.66156163696488,
+      "p_value": 4.018229836752442e-06
+    },
+    {
+      "dataset": "DIV2K100",
+      "quantity": "INT8 SSIM",
+      "f_stat": 34.03958239463892,
+      "p_value": 6.652807051610416e-05
+    },
+    {
+      "dataset": "DIV2K100",
+      "quantity": "PTQ SSIM drop",
+      "f_stat": 49.122204839737755,
+      "p_value": 1.693913342324713e-05
+    },
+    {
+      "dataset": "Set5",
+      "quantity": "FP32 PSNR",
+      "f_stat": 13.760072337523829,
+      "p_value": 0.001594089239885582
+    },
+    {
+      "dataset": "Set5",
+      "quantity": "PTQ PSNR drop",
+      "f_stat": 5.055726671262913,
+      "p_value": 0.029746989487208136
+    },
+    {
+      "dataset": "Set5",
+      "quantity": "FP32 LPIPS",
+      "f_stat": 2.091340654787341,
+      "p_value": 0.1797611163944097
+    },
+    {
+      "dataset": "Set5",
+      "quantity": "PTQ LPIPS delta",
+      "f_stat": 77.6477421741665,
+      "p_value": 2.95089701044038e-06
+    },
+    {
+      "dataset": "Urban100",
+      "quantity": "FP32 PSNR",
+      "f_stat": 2.0298255078859864,
+      "p_value": 0.18832621710705094
+    },
+    {
+      "dataset": "Urban100",
+      "quantity": "PTQ PSNR drop",
+      "f_stat": 4.793257277338009,
+      "p_value": 0.03392700281126966
+    },
+    {
+      "dataset": "Urban100",
+      "quantity": "FP32 LPIPS",
+      "f_stat": 239.83601941508948,
+      "p_value": 3.582534586120086e-08
+    },
+    {
+      "dataset": "Urban100",
+      "quantity": "PTQ LPIPS delta",
+      "f_stat": 11.26143134487951,
+      "p_value": 0.0030425260767873784
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "description": "The selection procedure scored end to end. The deployed quality gap is estimated as the full-set floating-point gap minus the damage gap probed on k quantized images; k is fixed in advance by the closed-form rule; the accuracy reported is the Monte-Carlo probability that the procedure run at exactly that k names the architecture that is in fact better after conversion. Two reference criteria are scored on the identical draws: the deployed gap read directly on the probe images, and the damage gap alone.",
+  "protocol": {
+    "rng_seed": 20261208,
+    "draws_per_cell": 20000,
+    "alpha": 0.05,
+    "z_one_sided": 1.6448536269514722,
+    "nominal_accuracy": 0.95,
+    "sampling": "without replacement; every criterion read on the same draw",
+    "ground_truth": "the full-set INT8 winner of the pair in that metric",
+    "sample_size_rule": "k >= c (z_{1-alpha}/d)^2 with c = 1 here, because the two architectures are read on the same images; d = |mean| / sd of the per-image term",
+    "identity_warning": "the full-set probe estimate equals the full-set deployed gap by the identity, so its sign is correct by construction in every cell and is reported only as a self-check"
+  },
+  "inventory": {
+    "n_cells": 48,
+    "n_evaluation_sets": 8,
+    "n_architecture_pairs": 6,
+    "datasets": [
+      "DIV2K100",
+      "Set5",
+      "Urban100"
+    ],
+    "metrics": [
+      "LPIPS",
+      "PSNR",
+      "SSIM"
+    ],
+    "images_per_set": {
+      "DIV2K100/PSNR": 100,
+      "DIV2K100/SSIM": 100,
+      "Set5/LPIPS": 5,
+      "Urban100/LPIPS": 100
+    }
+  },
+  "procedure_all_pairs": {
+    "n_cells": 48,
+    "n_sign_correct": 48,
+    "n_sign_correct_is_identity": true,
+    "n_k_within_set": 43,
+    "n_meets_nominal": 42,
+    "median_accuracy_at_k": 0.99875,
+    "min_accuracy_at_k": 0.94565,
+    "basis_of_k_statistics": "cells whose prescribed k fits the evaluation set",
+    "median_k": 1.0,
+    "k_range": [
+      1,
+      87
+    ],
+    "median_k_all_cells": 2.5,
+    "k_range_all_cells": [
+      1,
+      2027
+    ]
+  },
+  "procedure_matched_budget": {
+    "n_cells": 8,
+    "n_sign_correct": 8,
+    "n_sign_correct_is_identity": true,
+    "n_k_within_set": 8,
+    "n_meets_nominal": 8,
+    "median_accuracy_at_k": 0.9885999999999999,
+    "min_accuracy_at_k": 0.9734,
+    "basis_of_k_statistics": "cells whose prescribed k fits the evaluation set",
+    "median_k": 3.5,
+    "k_range": [
+      1,
+      22
+    ],
+    "median_k_all_cells": 3.5,
+    "k_range_all_cells": [
+      1,
+      22
+    ]
+  },
+  "matched_budget_cells": [
+    {
+      "dataset": "DIV2K100",
+      "metric": "PSNR",
+      "seed": 42,
+      "d_probe": 0.9380282290219165,
+      "k_probe": 4,
+      "accuracy_at_k_probe": 0.99305,
+      "d_int8_direct": 0.7895209558538828,
+      "k_int8_direct": 5,
+      "accuracy_at_k_int8_direct": 0.99725,
+      "d_damage_only": 0.5257039194588389,
+      "k_damage_only": 10,
+      "accuracy_at_k_damage_only": 0.98985,
+      "fp32_only_sign_correct": true,
+      "variance_reduction_sd_ratio": 1.1880979498605204,
+      "gap_ratio_damage_over_fp32": 1.2749767774204357
+    },
+    {
+      "dataset": "DIV2K100",
+      "metric": "SSIM",
+      "seed": 42,
+      "d_probe": 0.9183019421776484,
+      "k_probe": 4,
+      "accuracy_at_k_probe": 0.97825,
+      "d_int8_direct": 1.02030901968992,
+      "k_int8_direct": 3,
+      "accuracy_at_k_int8_direct": 0.9744,
+      "d_damage_only": 0.8395928611985612,
+      "k_damage_only": 4,
+      "accuracy_at_k_damage_only": 0.97255,
+      "fp32_only_sign_correct": true,
+      "variance_reduction_sd_ratio": 0.9000233502363117,
+      "gap_ratio_damage_over_fp32": 10.667039314328086
+    },
+    {
+      "dataset": "Set5",
+      "metric": "LPIPS",
+      "seed": 42,
+      "d_probe": 2.337196431097949,
+      "k_probe": 1,
+      "accuracy_at_k_probe": 1.0,
+      "d_int8_direct": 2.2969623531344334,
+      "k_int8_direct": 1,
+      "accuracy_at_k_int8_direct": 1.0,
+      "d_damage_only": 2.3911104852917004,
+      "k_damage_only": 1,
+      "accuracy_at_k_damage_only": 1.0,
+      "fp32_only_sign_correct": false,
+      "variance_reduction_sd_ratio": 1.0175162113164857,
+      "gap_ratio_damage_over_fp32": 44.3504114288778
+    },
+    {
+      "dataset": "Set5",
+      "metric": "LPIPS",
+      "seed": 123,
+      "d_probe": 3.44174179430068,
+      "k_probe": 1,
+      "accuracy_at_k_probe": 1.0,
+      "d_int8_direct": 3.5421370627468014,
+      "k_int8_direct": 1,
+      "accuracy_at_k_int8_direct": 1.0,
+      "d_damage_only": 3.4752410656275172,
+      "k_damage_only": 1,
+      "accuracy_at_k_damage_only": 1.0,
+      "fp32_only_sign_correct": false,
+      "variance_reduction_sd_ratio": 0.9716568651444931,
+      "gap_ratio_damage_over_fp32": 103.74079578391814
+    },
+    {
+      "dataset": "Set5",
+      "metric": "LPIPS",
+      "seed": 2026,
+      "d_probe": 2.4981339689696846,
+      "k_probe": 1,
+      "accuracy_at_k_probe": 1.0,
+      "d_int8_direct": 2.4404771931024767,
+      "k_int8_direct": 1,
+      "accuracy_at_k_int8_direct": 1.0,
+      "d_damage_only": 2.576107549743728,
+      "k_damage_only": 1,
+      "accuracy_at_k_damage_only": 1.0,
+      "fp32_only_sign_correct": false,
+      "variance_reduction_sd_ratio": 1.023625205771299,
+      "gap_ratio_damage_over_fp32": 33.03821017543035
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "LPIPS",
+      "seed": 42,
+      "d_probe": 0.8319875911834039,
+      "k_probe": 4,
+      "accuracy_at_k_probe": 0.9734,
+      "d_int8_direct": 0.8209949839920787,
+      "k_int8_direct": 5,
+      "accuracy_at_k_int8_direct": 0.98125,
+      "d_damage_only": 0.673672505577983,
+      "k_damage_only": 6,
+      "accuracy_at_k_damage_only": 0.9701,
+      "fp32_only_sign_correct": true,
+      "variance_reduction_sd_ratio": 1.0133893719275526,
+      "gap_ratio_damage_over_fp32": 4.25526413355845
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "LPIPS",
+      "seed": 123,
+      "d_probe": 1.1059921364586207,
+      "k_probe": 3,
+      "accuracy_at_k_probe": 0.98415,
+      "d_int8_direct": 1.139265847243284,
+      "k_int8_direct": 3,
+      "accuracy_at_k_int8_direct": 0.9862,
+      "d_damage_only": 1.0909106834330877,
+      "k_damage_only": 3,
+      "accuracy_at_k_damage_only": 0.98305,
+      "fp32_only_sign_correct": true,
+      "variance_reduction_sd_ratio": 0.9707937257443672,
+      "gap_ratio_damage_over_fp32": 72.33458749539399
+    },
+    {
+      "dataset": "Urban100",
+      "metric": "LPIPS",
+      "seed": 2026,
+      "d_probe": 0.3560291613911932,
+      "k_probe": 22,
+      "accuracy_at_k_probe": 0.9774,
+      "d_int8_direct": 0.35205840348259976,
+      "k_int8_direct": 22,
+      "accuracy_at_k_int8_direct": 0.97635,
+      "d_damage_only": 0.3357802841297323,
+      "k_damage_only": 24,
+      "accuracy_at_k_damage_only": 0.97765,
+      "fp32_only_sign_correct": true,
+      "variance_reduction_sd_ratio": 1.0112786908913813,
+      "gap_ratio_damage_over_fp32": 16.582661833247062
+    }
+  ],
+  "reference_criteria": {
+    "n_cells": 48,
+    "int8_direct": {
+      "n_k_le_probe_k": 23,
+      "n_k_gt_probe_k": 25,
+      "median_k_ratio_over_probe": 1.25,
+      "k_ratio_range": [
+        0.75,
+        8.078947368421053
+      ],
+      "n_sign_correct": 48
+    },
+    "damage_only": {
+      "n_sign_correct": 43,
+      "n_sign_wrong": 5,
+      "n_sign_wrong_matched_budget": 0
+    },
+    "fp32_only": {
+      "n_sign_correct": 19,
+      "n_sign_wrong": 29,
+      "n_sign_wrong_matched_budget": 3,
+      "note": "the floating-point criterion uses no quantized image, so it has no sample size to derive; its error is a fixed inversion rate"
+    }
+  },
+  "dropping_the_floating_point_term": {
+    "rule": "the damage gap alone keeps the sign of the deployed gap wherever the damage gap exceeds the floating-point gap; the condition is sufficient and not necessary, so the damage term can also be right where the ratio is below one; the ratio is computable from the same per-image measurements",
+    "basis": "the 48 architecture-pair by PER-IMAGE-SET cells of this file (8 per-image sets x 6 pairs). This is NOT the 48 pair-by-block tally of invariance_what_transfers.json, which aggregates each dataset-metric block over seeds; the two bases give 41 and 43 cells with the damage gap larger and must never be interchanged",
+    "n_cells_ratio_above_one": 41,
+    "n_sign_wrong_where_ratio_above_one": 0,
+    "n_cells_ratio_at_or_below_one": 7,
+    "n_sign_wrong_where_ratio_at_or_below_one": 5,
+    "median_gap_ratio": 3.933199303863926
+  },
+  "unresolvable_at_this_budget": {
+    "n_cells": 5,
+    "note": "the rule asks for more images than the evaluation set holds; these are pairs whose deployed gap is inside the per-image spread, and declaring them unresolvable at the available budget is the procedure's correct answer",
+    "cells": [
+      {
+        "dataset": "DIV2K100",
+        "metric": "PSNR",
+        "seed": 42,
+        "pair": "B2-BL",
+        "n_images": 100,
+        "k_probe": 1070,
+        "delta_mean": 0.001549879999999959
+      },
+      {
+        "dataset": "Urban100",
+        "metric": "LPIPS",
+        "seed": 42,
+        "pair": "GS-B1",
+        "n_images": 100,
+        "k_probe": 2027,
+        "delta_mean": 0.00021803617477416797
+      },
+      {
+        "dataset": "Urban100",
+        "metric": "LPIPS",
+        "seed": 2026,
+        "pair": "B1-GS",
+        "n_images": 100,
+        "k_probe": 314,
+        "delta_mean": 0.0007050681114196766
+      },
+      {
+        "dataset": "Urban100",
+        "metric": "LPIPS",
+        "seed": 2026,
+        "pair": "GS-B2",
+        "n_images": 100,
+        "k_probe": 215,
+        "delta_mean": 0.0006131610274314914
+      },
+      {
+        "dataset": "Urban100",
+        "metric": "LPIPS",
+        "seed": 2026,
+        "pair": "B2-BL",
+        "n_images": 100,
+        "k_probe": 231,
+        "delta_mean": 0.0007781355082988739
+      }
+    ]
+  },
+  "two_stage": {
+    "pilot_images": 5,
+    "draws_per_cell": 4000,
+    "note": "the budget rule needs the separation, and the separation needs images; this run estimates it on a pilot with a t-quantile for the pilot's degrees of freedom, fills the budget to k >= pilot, and declines when the pilot asks for more images than the set holds. The pilot images are part of the k, so k is the total number of images converted, never pilot + k",
+    "degenerate_note": "a set that holds no more images than the pilot is degenerate: the pilot is the whole set, k is forced to n, and the decision is the full-set answer, so the cell is correct by construction and carries no evidence. The Set5 sets hold 5 images, which is the pilot size, so their cells are reported separately and excluded from the non-degenerate counts below.",
+    "n_cells": 48,
+    "n_meets_nominal": 36,
+    "median_accuracy": 1.0,
+    "median_budget": 5.0,
+    "n_cells_degenerate": 18,
+    "n_cells_non_degenerate": 30,
+    "n_meets_nominal_non_degenerate": 18,
+    "median_budget_non_degenerate": 10.5,
+    "matched_budget": {
+      "n_cells": 8,
+      "n_meets_nominal": 8,
+      "median_budget": 5.0,
+      "min_accuracy": 0.9745222929936306,
+      "n_cells_non_degenerate": 5,
+      "n_meets_nominal_non_degenerate": 5,
+      "median_budget_non_degenerate": 5.0,
+      "min_accuracy_non_degenerate": 0.9745222929936306
+    }
+  },
+  "variance_reduction": {
+    "median_sd_ratio_delta_over_damage": 1.085834796336029,
+    "sd_ratio_range": [
+      0.9000233502363117,
+      3.7311358260395013
+    ],
+    "median_sd_ratio_matched_budget": 1.012334031409467,
+    "note": "the per-image floating-point difference is the dominant noise term in the deployed gap; holding it at its full-set mean instead of re-estimating it on the probe images is what buys the sample size"
+  }
+}

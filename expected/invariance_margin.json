@@ -1,0 +1,540 @@
+{
+ "description": "An invariance margin - the architecture gap divided by the largest architecture-by-context interaction difference - evaluated on every ranking axis the evidence package measures.",
+ "models": [
+  "B1",
+  "B2",
+  "GlobalSkip",
+  "Baseline"
+ ],
+ "criterion": "margin > 1 is sufficient for invariance over the contexts measured; it is not necessary, so a margin below 1 is a warning and not a prediction of reversal",
+ "axes": [
+  {
+   "axis": "latency",
+   "scale": "log",
+   "n_contexts": 5,
+   "contexts": [
+    "SM8450/v69",
+    "SM8550/v73",
+    "SM8650/v75",
+    "SM8750/v79",
+    "SM8850/v81"
+   ],
+   "architecture_order_best_first": "B1 < B2 < GlobalSkip < Baseline",
+   "alpha": {
+    "B1": -0.9528737585199027,
+    "B2": -0.7483995970171246,
+    "GlobalSkip": 0.7855478723049991,
+    "Baseline": 0.915725483232028
+   },
+   "share_context_pct": 6.096415683161132e-29,
+   "share_architecture_pct": 97.45696589382275,
+   "share_interaction_pct": 2.5430341061772523,
+   "min_margin": 0.28392238071905956,
+   "max_margin": 8.431531665202266,
+   "n_pairs_guaranteed": 4,
+   "n_pairs_inverting": 1,
+   "total_inversions": 3,
+   "pairs": [
+    {
+     "axis": "latency",
+     "pair": "B1-B2",
+     "architecture_gap": 0.2044741615027782,
+     "max_interaction_difference": 0.37208619817531685,
+     "margin": 0.5495343888203978,
+     "guaranteed_invariant": false,
+     "n_contexts": 5,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "latency",
+     "pair": "B1-GlobalSkip",
+     "architecture_gap": 1.7384216308249019,
+     "max_interaction_difference": 0.31074590629348187,
+     "margin": 5.594350868722503,
+     "guaranteed_invariant": true,
+     "n_contexts": 5,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "latency",
+     "pair": "B1-Baseline",
+     "architecture_gap": 1.8685992417519306,
+     "max_interaction_difference": 0.22162037882912988,
+     "margin": 8.431531665202266,
+     "guaranteed_invariant": true,
+     "n_contexts": 5,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "latency",
+     "pair": "B2-GlobalSkip",
+     "architecture_gap": 1.5339474693221238,
+     "max_interaction_difference": 0.27021865605215756,
+     "margin": 5.67668972872858,
+     "guaranteed_invariant": true,
+     "n_contexts": 5,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "latency",
+     "pair": "B2-Baseline",
+     "architecture_gap": 1.6641250802491525,
+     "max_interaction_difference": 0.3544106271827291,
+     "margin": 4.69547172859225,
+     "guaranteed_invariant": true,
+     "n_contexts": 5,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "latency",
+     "pair": "GlobalSkip-Baseline",
+     "architecture_gap": 0.13017761092702884,
+     "max_interaction_difference": 0.45849718010021634,
+     "margin": 0.28392238071905956,
+     "guaranteed_invariant": false,
+     "n_contexts": 5,
+     "n_inversions": 3,
+     "inverting_contexts": [
+      "SM8650/v75",
+      "SM8750/v79",
+      "SM8850/v81"
+     ]
+    }
+   ]
+  },
+  {
+   "axis": "cycles",
+   "scale": "log",
+   "n_contexts": 5,
+   "contexts": [
+    "SM8450/v69",
+    "SM8550/v73",
+    "SM8650/v75",
+    "SM8750/v79",
+    "SM8850/v81"
+   ],
+   "architecture_order_best_first": "B1 < B2 < GlobalSkip < Baseline",
+   "alpha": {
+    "B1": -0.9921885780139763,
+    "B2": -0.7255788280105121,
+    "GlobalSkip": 0.8519687607229419,
+    "Baseline": 0.8657986453015467
+   },
+   "share_context_pct": 4.581350793576507e-28,
+   "share_architecture_pct": 99.54536244840946,
+   "share_interaction_pct": 0.45463755159055874,
+   "min_margin": 0.06739566824454178,
+   "max_margin": 17.75271733451801,
+   "n_pairs_guaranteed": 5,
+   "n_pairs_inverting": 1,
+   "total_inversions": 3,
+   "pairs": [
+    {
+     "axis": "cycles",
+     "pair": "B1-B2",
+     "architecture_gap": 0.2666097500034642,
+     "max_interaction_difference": 0.04071134035284829,
+     "margin": 6.548783402676924,
+     "guaranteed_invariant": true,
+     "n_contexts": 5,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "cycles",
+     "pair": "B1-GlobalSkip",
+     "architecture_gap": 1.8441573387369181,
+     "max_interaction_difference": 0.12046346286319098,
+     "margin": 15.308852119179964,
+     "guaranteed_invariant": true,
+     "n_contexts": 5,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "cycles",
+     "pair": "B1-Baseline",
+     "architecture_gap": 1.857987223315523,
+     "max_interaction_difference": 0.10465931430693665,
+     "margin": 17.75271733451801,
+     "guaranteed_invariant": true,
+     "n_contexts": 5,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "cycles",
+     "pair": "B2-GlobalSkip",
+     "architecture_gap": 1.577547588733454,
+     "max_interaction_difference": 0.11322701684709413,
+     "margin": 13.932607540688204,
+     "guaranteed_invariant": true,
+     "n_contexts": 5,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "cycles",
+     "pair": "B2-Baseline",
+     "architecture_gap": 1.591377473312059,
+     "max_interaction_difference": 0.11954345635627428,
+     "margin": 13.312125329296913,
+     "guaranteed_invariant": true,
+     "n_contexts": 5,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "cycles",
+     "pair": "GlobalSkip-Baseline",
+     "architecture_gap": 0.01382988457860479,
+     "max_interaction_difference": 0.20520435420899386,
+     "margin": 0.06739566824454178,
+     "guaranteed_invariant": false,
+     "n_contexts": 5,
+     "n_inversions": 3,
+     "inverting_contexts": [
+      "SM8650/v75",
+      "SM8750/v79",
+      "SM8850/v81"
+     ]
+    }
+   ]
+  },
+  {
+   "axis": "fp32_quality",
+   "scale": "linear",
+   "n_contexts": 8,
+   "contexts": [
+    "DIV2K100/PSNR",
+    "DIV2K100/SSIM",
+    "Set5/PSNR",
+    "Set5/SSIM",
+    "Set5/LPIPS",
+    "Urban100/PSNR",
+    "Urban100/SSIM",
+    "Urban100/LPIPS"
+   ],
+   "architecture_order_best_first": "Baseline < GlobalSkip < B1 < B2",
+   "alpha": {
+    "B1": 0.2788103040113946,
+    "B2": 0.6896326200322526,
+    "GlobalSkip": -0.22679318713160163,
+    "Baseline": -0.7416497369120456
+   },
+   "share_context_pct": 1.3841611899596526e-23,
+   "share_architecture_pct": 38.49359394088305,
+   "share_interaction_pct": 61.50640605911695,
+   "min_margin": 0.2032664546905991,
+   "max_margin": 1.5896733940615255,
+   "n_pairs_guaranteed": 1,
+   "n_pairs_inverting": 5,
+   "total_inversions": 13,
+   "pairs": [
+    {
+     "axis": "fp32_quality",
+     "pair": "B1-B2",
+     "architecture_gap": 0.41082231602085795,
+     "max_interaction_difference": 2.021102383303673,
+     "margin": 0.2032664546905991,
+     "guaranteed_invariant": false,
+     "n_contexts": 8,
+     "n_inversions": 3,
+     "inverting_contexts": [
+      "Set5/PSNR",
+      "Set5/LPIPS",
+      "Urban100/LPIPS"
+     ]
+    },
+    {
+     "axis": "fp32_quality",
+     "pair": "B1-GlobalSkip",
+     "architecture_gap": 0.5056034911429963,
+     "max_interaction_difference": 2.0596010815400985,
+     "margin": 0.24548612625748065,
+     "guaranteed_invariant": false,
+     "n_contexts": 8,
+     "n_inversions": 4,
+     "inverting_contexts": [
+      "Set5/SSIM",
+      "Set5/LPIPS",
+      "Urban100/PSNR",
+      "Urban100/SSIM"
+     ]
+    },
+    {
+     "axis": "fp32_quality",
+     "pair": "B1-Baseline",
+     "architecture_gap": 1.0204600409234401,
+     "max_interaction_difference": 2.6630328370766585,
+     "margin": 0.383194689421723,
+     "guaranteed_invariant": false,
+     "n_contexts": 8,
+     "n_inversions": 2,
+     "inverting_contexts": [
+      "Urban100/PSNR",
+      "Urban100/SSIM"
+     ]
+    },
+    {
+     "axis": "fp32_quality",
+     "pair": "B2-GlobalSkip",
+     "architecture_gap": 0.9164258071638542,
+     "max_interaction_difference": 1.6076651762724297,
+     "margin": 0.5700352415971967,
+     "guaranteed_invariant": false,
+     "n_contexts": 8,
+     "n_inversions": 1,
+     "inverting_contexts": [
+      "Set5/LPIPS"
+     ]
+    },
+    {
+     "axis": "fp32_quality",
+     "pair": "B2-Baseline",
+     "architecture_gap": 1.431282356944298,
+     "max_interaction_difference": 0.900362528737713,
+     "margin": 1.5896733940615255,
+     "guaranteed_invariant": true,
+     "n_contexts": 8,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "fp32_quality",
+     "pair": "GlobalSkip-Baseline",
+     "architecture_gap": 0.514856549780444,
+     "max_interaction_difference": 1.64030537613095,
+     "margin": 0.31387847486963405,
+     "guaranteed_invariant": false,
+     "n_contexts": 8,
+     "n_inversions": 3,
+     "inverting_contexts": [
+      "Urban100/PSNR",
+      "Urban100/SSIM",
+      "Urban100/LPIPS"
+     ]
+    }
+   ]
+  },
+  {
+   "axis": "int8_quality",
+   "scale": "linear",
+   "n_contexts": 8,
+   "contexts": [
+    "DIV2K100/PSNR",
+    "DIV2K100/SSIM",
+    "Set5/PSNR",
+    "Set5/SSIM",
+    "Set5/LPIPS",
+    "Urban100/PSNR",
+    "Urban100/SSIM",
+    "Urban100/LPIPS"
+   ],
+   "architecture_order_best_first": "B1 < B2 < GlobalSkip < Baseline",
+   "alpha": {
+    "B1": -0.9787861602154995,
+    "B2": -0.2591256331679296,
+    "GlobalSkip": 0.05635208549080463,
+    "Baseline": 1.1815597078926243
+   },
+   "share_context_pct": 5.866601396245203e-25,
+   "share_architecture_pct": 80.8142447349516,
+   "share_interaction_pct": 19.185755265048368,
+   "min_margin": 0.164428194479022,
+   "max_margin": 5.784423906621211,
+   "n_pairs_guaranteed": 2,
+   "n_pairs_inverting": 2,
+   "total_inversions": 3,
+   "pairs": [
+    {
+     "axis": "int8_quality",
+     "pair": "B1-B2",
+     "architecture_gap": 0.7196605270475699,
+     "max_interaction_difference": 0.9530508514202364,
+     "margin": 0.7551124118667244,
+     "guaranteed_invariant": false,
+     "n_contexts": 8,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "int8_quality",
+     "pair": "B1-GlobalSkip",
+     "architecture_gap": 1.035138245706304,
+     "max_interaction_difference": 1.581633994076851,
+     "margin": 0.6544739488294073,
+     "guaranteed_invariant": false,
+     "n_contexts": 8,
+     "n_inversions": 1,
+     "inverting_contexts": [
+      "Urban100/LPIPS"
+     ]
+    },
+    {
+     "axis": "int8_quality",
+     "pair": "B1-Baseline",
+     "architecture_gap": 2.1603458681081236,
+     "max_interaction_difference": 0.3734764088840822,
+     "margin": 5.784423906621211,
+     "guaranteed_invariant": true,
+     "n_contexts": 8,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "int8_quality",
+     "pair": "B2-GlobalSkip",
+     "architecture_gap": 0.3154777186587342,
+     "max_interaction_difference": 1.918635180896445,
+     "margin": 0.164428194479022,
+     "guaranteed_invariant": false,
+     "n_contexts": 8,
+     "n_inversions": 2,
+     "inverting_contexts": [
+      "DIV2K100/PSNR",
+      "Urban100/LPIPS"
+     ]
+    },
+    {
+     "axis": "int8_quality",
+     "pair": "B2-Baseline",
+     "architecture_gap": 1.4406853410605538,
+     "max_interaction_difference": 1.2629811157794018,
+     "margin": 1.1407022029553375,
+     "guaranteed_invariant": true,
+     "n_contexts": 8,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "int8_quality",
+     "pair": "GlobalSkip-Baseline",
+     "architecture_gap": 1.1252076224018197,
+     "max_interaction_difference": 1.2081575851927688,
+     "margin": 0.9313417688159331,
+     "guaranteed_invariant": false,
+     "n_contexts": 8,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    }
+   ]
+  },
+  {
+   "axis": "damage",
+   "scale": "linear",
+   "n_contexts": 8,
+   "contexts": [
+    "DIV2K100/PSNR",
+    "DIV2K100/SSIM",
+    "Set5/PSNR",
+    "Set5/SSIM",
+    "Set5/LPIPS",
+    "Urban100/PSNR",
+    "Urban100/SSIM",
+    "Urban100/LPIPS"
+   ],
+   "architecture_order_best_first": "B1 < B2 < GlobalSkip < Baseline",
+   "alpha": {
+    "B1": -1.005317077544924,
+    "B2": -0.5973109973788429,
+    "GlobalSkip": 0.40259341385263414,
+    "Baseline": 1.200034661071133
+   },
+   "share_context_pct": 2.0543252740130517e-31,
+   "share_architecture_pct": 98.98691662142676,
+   "share_interaction_pct": 1.013083378573254,
+   "min_margin": 1.0691438508041646,
+   "max_margin": 14.565248736620719,
+   "n_pairs_guaranteed": 6,
+   "n_pairs_inverting": 0,
+   "total_inversions": 0,
+   "pairs": [
+    {
+     "axis": "damage",
+     "pair": "B1-B2",
+     "architecture_gap": 0.4080060801660812,
+     "max_interaction_difference": 0.381619442378307,
+     "margin": 1.0691438508041646,
+     "guaranteed_invariant": true,
+     "n_contexts": 8,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "damage",
+     "pair": "B1-GlobalSkip",
+     "architecture_gap": 1.4079104913975582,
+     "max_interaction_difference": 0.18587015336963736,
+     "margin": 7.574699142780963,
+     "guaranteed_invariant": true,
+     "n_contexts": 8,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "damage",
+     "pair": "B1-Baseline",
+     "architecture_gap": 2.205351738616057,
+     "max_interaction_difference": 0.15141188307146758,
+     "margin": 14.565248736620719,
+     "guaranteed_invariant": true,
+     "n_contexts": 8,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "damage",
+     "pair": "B2-GlobalSkip",
+     "architecture_gap": 0.999904411231477,
+     "max_interaction_difference": 0.3146117866561359,
+     "margin": 3.178216626462096,
+     "guaranteed_invariant": true,
+     "n_contexts": 8,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "damage",
+     "pair": "B2-Baseline",
+     "architecture_gap": 1.7973456584499758,
+     "max_interaction_difference": 0.23020755930683945,
+     "margin": 7.807500604505896,
+     "guaranteed_invariant": true,
+     "n_contexts": 8,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    },
+    {
+     "axis": "damage",
+     "pair": "GlobalSkip-Baseline",
+     "architecture_gap": 0.7974412472184988,
+     "max_interaction_difference": 0.2986899136087177,
+     "margin": 2.669796370369382,
+     "guaranteed_invariant": true,
+     "n_contexts": 8,
+     "n_inversions": 0,
+     "inverting_contexts": []
+    }
+   ]
+  }
+ ],
+ "summary": {
+  "n_axes": 5,
+  "n_pairs": 30,
+  "n_guaranteed": 18,
+  "n_guaranteed_that_invert": 0,
+  "n_unguaranteed": 12,
+  "n_unguaranteed_that_invert": 9,
+  "n_inverting": 9,
+  "all_inverting_pairs_have_margin_below_one": true,
+  "max_margin_among_inverting": 0.6544739488294073,
+  "min_margin_among_guaranteed": 1.0691438508041646,
+  "condition": "margin > 1 is sufficient for invariance over the contexts measured; it is not necessary, so a margin below 1 is a warning and not a prediction of reversal"
+ }
+}

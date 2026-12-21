@@ -1,0 +1,11 @@
+set,dataset,metric,seed,n_images,factor_scale,spearman_factor_vs_fp32,spearman_p,pearson_factor_vs_fp32,rank_explained_share_pct,spearman_residual_sd_vs_fp32,residual_sd_p
+DIV2K100/PSNR/seed42,DIV2K100,PSNR,42,100,rank-one singular vector,0.9873,4.648e-80,0.8391,97.47,0.4408,0.0000
+DIV2K100/SSIM/seed42,DIV2K100,SSIM,42,100,log-additive,0.8343,4.326e-27,0.8215,69.61,0.0693,0.4932
+Set5/LPIPS/seed42,Set5,LPIPS,42,5,log-additive,0.1000,8.729e-01,0.6758,1.00,-0.9000,0.0374
+Set5/LPIPS/seed123,Set5,LPIPS,123,5,log-additive,0.1000,8.729e-01,0.6847,1.00,-0.7000,0.1881
+Set5/LPIPS/seed2026,Set5,LPIPS,2026,5,log-additive,0.1000,8.729e-01,0.6689,1.00,-0.7000,0.1881
+Urban100/LPIPS/seed42,Urban100,LPIPS,42,100,rank-one singular vector,0.2887,3.577e-03,0.3210,8.34,0.1958,0.0510
+Urban100/LPIPS/seed123,Urban100,LPIPS,123,100,rank-one singular vector,0.3356,6.419e-04,0.3587,11.26,0.1503,0.1356
+Urban100/LPIPS/seed2026,Urban100,LPIPS,2026,100,rank-one singular vector,0.3526,3.203e-04,0.3808,12.43,0.1451,0.1499
+
+summary,n_sets,8,n_positive,8,sign_test_p,0.00391,n_significant,5,median_spearman,0.3122,,
