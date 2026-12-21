@@ -1,40 +1,66 @@
 # QDP: A Quantization-Damage Probe for INT8 Super-Resolution Model Selection
 
-Pairwise model selection from paired quantization damage, pilot-based budgeting and held-out transfer tests.
+Given two trained super-resolution models and their floating-point quality gap, how many images should be evaluated after INT8 conversion? QDP estimates the difference in quantization damage on paired images. A pilot sets the evaluation budget. A separate margin assesses whether the ranking may transfer to another context.
 
-## Rebuild from the saved measurements
+| Evaluation | Result | Recorded evidence |
+|---|---|---|
+| Separation estimated from the full set | 42 of 43 feasible comparisons reached 95% accuracy | [Full-set benchmark](expected/deployment_gap_probe.csv) |
+| Five-image pilot on sets larger than five images | 18 of 30 comparisons reached 95% accuracy | [Pilot results](expected/deployment_gap_probe_two_stage.csv) |
+| Parameter-matched pair in that pilot | All 5 larger sets reached the target. Median budget was 5 images. | [Pair decisions](expected/deployment_gap_probe_two_stage.csv) |
+| Transfer to held-out contexts | The margin exceeded one for 183 of 294 decisions. Six of those 183 were wrong. | [Results by axis](expected/held_out_per_axis.csv) |
 
-Tested with Python 3.12 on Linux. From this directory, use a fresh environment.
+Pilot accuracy is conditional on returning a decision. Read `accuracy_when_it_speaks` alongside `share_of_draws_the_probe_speaks`. The minimum decision rate was 64.6% across the 30 comparisons. Set5 is excluded from this pilot analysis because the pilot uses all five images.
+
+## Reproduce the analysis
+
+The repository runs independently from saved measurements. It requires no device account, model download or companion checkout. Training, conversion and device profiling are outside the scope of this release.
+
+Tested with Python 3.12 on Linux. For a private checkout, use an account with repository access.
 
 ```sh
-python3 -m venv .venv
+git clone https://github.com/27Mohsin/QDP-Super-Resolution.git
+cd QDP-Super-Resolution
+python3.12 -m venv .venv
 . .venv/bin/activate
 python3 -m pip install -r requirements.txt
-python3 -I verify_results.py --inputs
 sh run_all.sh
 ```
 
-The runner executes the scripts in list in order. Each run replaces generated results, figures and logs inside this copy. The expected directory contains frozen reference values and is never used as a source for the analysis. To recheck after a run, use `python3 -I verify_results.py`. On failure inspect logs for the named script. No sibling repository, device account, dataset download or model file is needed for analysis.
+The [runner](run_all.sh) verifies input hashes, runs the [analysis scripts](analysis/) in the [listed order](list) and checks the results. Reruns replace generated files in `results/`, `figures/` and `logs/`. If a step fails, inspect its log in `logs/`.
 
-## Evidence map
+**Expected final output**
 
-| Output | Source in results/ or analysis/ |
+```text
+PASS 22 reference files
+Figure files present
+```
+
+For a quick integrity check before installing dependencies, run `python3 -I verify_results.py --inputs` from the repository root. After a rebuild, run `python3 -I verify_results.py` to repeat the comparison without rerunning the analysis.
+
+## Find a paper result
+
+Links below open the archived reference files. Regenerated tables use the same filenames under `results/`.
+
+| Paper item | Source |
 |---|---|
-| Table I | held_out_per_axis.csv and margin_out_of_sample.json |
-| Supplement Table II | matched_pair_decision.csv |
-| Supplement Table III | deployment_gap_probe.csv, matched_budget rows |
-| Figures 1 and 2 | make_figures.py |
+| Table I | [Counts and intervals by axis](expected/held_out_per_axis.csv) and [held-out decisions](expected/margin_out_of_sample.json) |
+| Supplementary Table II | [Parameter-matched comparison](expected/matched_pair_decision.csv) |
+| Supplementary Table III | [Budget and accuracy](expected/deployment_gap_probe.csv) filtered to `matched_budget=True` |
+| Figures 1–2 | [Plotting script](analysis/make_figures.py) |
+| Algorithm 1 | [Paired estimation and pilot simulation](analysis/deployment_gap_probe.py) and [transfer assessment](analysis/margin_out_of_sample.py) |
 
-The fixed-separation benchmark meets 95% in 42/43 feasible cases. The five-image pilot meets the target for 18/30 larger-set cases and 5/5 matched cases, conditional on returning a decision. Compare accuracy_when_it_speaks with share_of_draws_the_probe_speaks. The 48 block comparisons and 48 per-image set comparisons have different units. The held-out margin flags 183/294 decisions with six errors. These tests reuse models. The plotting script uses local Matplotlib settings and no external style plug-in.
+The two groups of 48 comparisons have different units. One crosses six model pairs with eight dataset–metric blocks averaged over seeds. The other crosses the same pairs with eight sets of per-image measurements. A margin above one is sufficient for agreement in the fitted contexts. Transfer is assessed separately on held-out contexts.
 
-## Scope and checks
+## Measurement protocol and shared data
 
-The package contains 78 input CSV and JSON files and 22 reference outputs. SHA256SUMS protects release inputs and scripts. CSV order, JSON structure and strings are checked. Numeric comparison allows relative differences of 1e-8 and absolute differences of 1e-12. Figure presence is checked separately. Rendering varies with fonts and platform. The checks do not validate every sentence of the manuscript.
+The primary evaluation uses four residual network variants and training seeds 42, 123 and 2026. The fixed 3× protocol uses 1280 × 720 inputs, 3840 × 2160 targets and RGB quality evaluation with a three-pixel border shave and no external padding. Device labels include representative targets. The hardware transfer analysis uses profiles from seeds 123 and 2026.
 
-The 78 rows in SHARED_SHA256.txt identify identical files in the companion TCSVT package. Both studies reuse the same four model variants and measurements. Their results are correlated. The two archives support independent execution, not independent experimental replication. Personal home paths were replaced by RESEARCH_HOME in both copies. Historical paths and provider identifiers are provenance metadata.
+The [controlled experiments](reproducibility_package/) and [multi-seed evidence](multiseed_evidence/) contain 78 input files. The [shared manifest](SHARED_SHA256.txt) identifies 78 files also used by the [companion study](https://github.com/27Mohsin/SR-Quantization-Error-Power). Both studies draw on the same experimental series. Their results are correlated. The companion repository may require separate access.
 
-The protocol uses three seeds, RGB evaluation, no external padding and a three-pixel shave. Adapted benchmarks use fixed mobile dimensions. Preserve provider labels, including proxy targets. This archive supports reanalysis only. It excludes weights, model binaries, training images and calibration images. It does not rerun training, conversion or profiling.
+Weights, exported model binaries, source images and calibration images are excluded. Archived paths are provenance metadata. Personal home directories are represented by `RESEARCH_HOME`.
 
-## Citation and rights
+## Verification and citation
 
-See CITATION.cff for proposed contributor order. Publication identifiers are pending. No reuse license is granted by this draft. Confirm author, institution and third-party permissions before distribution.
+[SHA256SUMS](SHA256SUMS) covers the tracked inputs, reference results, scripts and documentation. The [verifier](verify_results.py) compares CSV rows in order and checks JSON structure and values. Numeric tolerances are 1e-8 relative and 1e-12 absolute. It checks the PNG signatures of [the 2 required figures](figures.txt). Fonts and rendering can vary across platforms.
+
+See [CITATION.cff](CITATION.cff) for software citation details. Publication identifiers and licensing are pending author review. This draft grants no reuse license.
