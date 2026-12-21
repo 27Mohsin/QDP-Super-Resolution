@@ -11,11 +11,11 @@ Given two trained super-resolution models and their floating-point quality gap, 
 
 Pilot accuracy is conditional on returning a decision. Read `accuracy_when_it_speaks` alongside `share_of_draws_the_probe_speaks`. The minimum decision rate was 64.6% across the 30 comparisons. Set5 is excluded from this pilot analysis because the pilot uses all five images.
 
-## Reproduce the analysis
+## Quick start
 
 The repository runs independently from saved measurements. It requires no device account, model download or companion checkout. Training, conversion and device profiling are outside the scope of this release.
 
-Tested with Python 3.12 on Linux. For a private checkout, use an account with repository access.
+Tested with Python 3.12 on Linux. If you downloaded the ZIP, extract it and open the folder containing `run_all.sh`. Skip the first two commands below. For a private checkout, use an account with repository access.
 
 ```sh
 git clone https://github.com/27Mohsin/QDP-Super-Resolution.git
@@ -51,7 +51,7 @@ Links below open the archived reference files. Regenerated tables use the same f
 
 The two groups of 48 comparisons have different units. One crosses six model pairs with eight dataset–metric blocks averaged over seeds. The other crosses the same pairs with eight sets of per-image measurements. A margin above one is sufficient for agreement in the fitted contexts. Transfer is assessed separately on held-out contexts.
 
-## Measurement protocol and shared data
+## Data sources and measurement protocol
 
 The primary evaluation uses four residual network variants and training seeds 42, 123 and 2026. The fixed 3× protocol uses 1280 × 720 inputs, 3840 × 2160 targets and RGB quality evaluation with a three-pixel border shave and no external padding. Device labels include representative targets. The hardware transfer analysis uses profiles from seeds 123 and 2026.
 
@@ -59,8 +59,25 @@ The [controlled experiments](reproducibility_package/) and [multi-seed evidence]
 
 Weights, exported model binaries, source images and calibration images are excluded. Archived paths are provenance metadata. Personal home directories are represented by `RESEARCH_HOME`.
 
-## Verification and citation
+## Verification
 
 [SHA256SUMS](SHA256SUMS) covers the tracked inputs, reference results, scripts and documentation. The [verifier](verify_results.py) compares CSV rows in order and checks JSON structure and values. Numeric tolerances are 1e-8 relative and 1e-12 absolute. It checks the PNG signatures of [the 2 required figures](figures.txt). Fonts and rendering can vary across platforms.
 
-See [CITATION.cff](CITATION.cff) for software citation details. Publication identifiers and licensing are pending author review. This draft grants no reuse license.
+## Citation
+
+Use [CITATION.cff](CITATION.cff) for the software authors. When reporting a reproduction, include the Git commit or archived version you used.
+
+```bibtex
+@software{ignatov_qdp,
+  author = {Ignatov, Dmitry and Ikram, Mohsin and Timofte, Radu},
+  title = {{QDP: A Quantization-Damage Probe for INT8 Super-Resolution Model Selection}},
+  year = {2026},
+  url = {https://github.com/27Mohsin/QDP-Super-Resolution}
+}
+```
+
+## License
+
+The authors release the original code in [analysis/](analysis/), [run_all.sh](run_all.sh) and [verify_results.py](verify_results.py) under the [MIT License](LICENSE).
+
+The authors release their original [reference results](expected/) and study measurements under [CC BY 4.0](LICENSE-DATA). Raw provider records and third-party inputs retain their own terms. See [data sources and exclusions](THIRD_PARTY.md) before redistributing any files.

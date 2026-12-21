@@ -1,0 +1,17 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+This notice covers the authors' original results in expected/.
+It also covers original measurements and summaries by the study authors in
+multiseed_evidence/ and reproducibility_package/ to the extent that the
+authors control the relevant rights. It excludes third-party material,
+including raw service responses, provider records and upstream datasets.
+See THIRD_PARTY.md for the scope of these exclusions.
+
+Attribution
+QDP: A Quantization-Damage Probe for INT8 Super-Resolution Model Selection
+Ignatov, Dmitry and Ikram, Mohsin and Timofte, Radu
+https://github.com/27Mohsin/QDP-Super-Resolution
+
+When sharing or adapting the licensed material, credit the creators, link
+to the source and license and indicate changes. The full terms apply.
+https://creativecommons.org/licenses/by/4.0/legalcode
